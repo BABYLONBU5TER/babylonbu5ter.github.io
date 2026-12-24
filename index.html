@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BABYLONBU5TER</title>
+<meta name="claude:search" content="BABYLONBU5TERの個人サイト。YouTube「コア・シナプス」、X、noteへの入口になるホームページ(リンク集、プロフィールページ)。冒頭の背景は青く光るニューロンの映像で、粒が集まった青い球(AIエージェントの印)が3つ、入口になる。球は順番に解けてまた球に戻る。Xは外国映像に字幕とHUDを付ける動画の画面(四隅の枠、タイムコード、赤い大見出し、縁取りの字幕、片側に文字の雨)。YouTubeはシナプスの映像の帯の下に、5つの再生リストをタブで切り替える目録が並ぶ。下へスクロールするほど暗く深くなり、noteは黒い最深部で、煙るような青白い種子と金の種子が奥行きの中に並び、たわんだ線の網で結ばれ、線の上を光が走る。底では光に抜ける。">
+<meta name="description" content="コア・シナプスの動画、Xの動画、noteの文章。BABYLONBU5TERの活動への入口。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+/* スクロール=潜行。固定のcanvasに1枚の網を描き、下へ行くほど暗く、網は薄くなる。
+   0 冒頭(水面) / 2 X=表層の瞬間 / 1 YouTube=深度 / 3 note=最深部(黒、網は届かない) / 4 底(光へ抜ける)
+   共通の約束:見出しは明朝、線は1px、文字の裏に背景を通さない、アクセント色は1場面に1色 */
+:root{color-scheme:dark;--ink:#e8edf6;--soft:#9aa6b8;--cy:#5ad2ff;--red:#ff3147;--rule:#bfe4ff2e;--w:1140px;--pad:max(16px,calc((100vw - var(--w))/2),5vw)}
+*{box-sizing:border-box;min-width:0}
+html{background:#02081a;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+#sky{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block}
+h1,h2,h3,p,ul,blockquote{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-underline-offset:.25em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:4px}
+h1,h2,h3,.lead,blockquote,.door b{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:600}
+h1,h2,h3,p,.lead{text-wrap:pretty;word-break:auto-phrase}
+[data-w]{position:relative;overflow:clip}
+.go{display:inline-grid;place-items:center;min-height:46px;padding:6px 24px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid currentColor;white-space:nowrap;transition:background .2s,color .2s}
+.nogl [data-w="0"],.nogl [data-w="1"]{background:radial-gradient(circle at 70% 40%,#0c1f4a,#01030a 70%)}.nogl [data-w="2"]{background:#00060e}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<style>
+/* 冒頭:背景はニューロンの映像(音なし、つなぎ目なしで繰り返す)。左は暗くして文字を読みやすく、右に3つの入口。
+   入口の印はAIエージェントの球「群れ」(粒が集まった球。動画の標準と同じ描き方) */
+.hero{min-height:max(100vh,620px);min-height:max(100svh,620px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;padding:0 var(--pad) 24px;isolation:isolate}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#02081a00 72%,#020a1f),linear-gradient(90deg,#02081af2 22%,#02081a8c 44%,#02081a26 62%)}
+.name{grid-column:1/-1;font-weight:700;font-size:17px;padding:22px 0}
+.say{align-self:center;padding-bottom:8vh}
+h1{font-weight:800;font-size:clamp(40px,5.6vw,80px);line-height:1.25}
+.say p{margin-top:26px;max-width:26em;color:#c9d3e2}
+.say small{display:block;margin-top:14px;font-size:13px;line-height:1.7;color:var(--soft)}
+.web{position:relative;min-height:480px;--r:44px}
+.web svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.web path{fill:none;stroke:#d6ecff;stroke-width:1.2;opacity:.6}
+.web .run{stroke:#fff;stroke-width:2;opacity:1;stroke-linecap:round;stroke-dasharray:3 97;animation:run 6s linear infinite}
+@keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.door{position:absolute;isolation:isolate;transform:translate(-50%,-7px);display:grid;justify-items:center;text-align:center;text-decoration:none;line-height:1.6;white-space:nowrap}
+.door::after{content:"";position:absolute;z-index:-1;inset:calc(var(--r) + 14px) -34px -14px;background:radial-gradient(closest-side,#02081af2 55%,#02081a00)}
+.node{position:relative;width:14px;height:14px}
+.node::before{content:"";position:absolute;inset:calc(7px - var(--r));border-radius:50%}
+.node canvas{position:absolute;z-index:-1;left:calc(7px - var(--r)*2.3);top:calc(7px - var(--r)*2);width:calc(var(--r)*4.4);height:calc(var(--r)*4);pointer-events:none}
+.door:hover b,.door:focus-visible b{color:#fff;text-shadow:0 0 12px #6fb4ff,0 0 10px #01030a,0 0 20px #01030a}
+.door b{margin-top:calc(var(--r) + 4px);font-size:27px;font-weight:600;text-shadow:0 0 10px #01030a,0 0 20px #01030a}
+.door span{font-size:14px;color:#c9d3e2;text-shadow:0 0 8px #01030a,0 0 14px #01030a,0 0 3px #01030a}
+.d-yt{left:30%;top:17%}.d-x{left:68%;top:45%}.d-note{left:38%;top:76%}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}.hero::after{background:linear-gradient(#02081a00 78%,#020a1f),linear-gradient(#02081af2 30%,#02081a59 52%,#02081a26)}.say{padding:2vh 0 0}.say p{margin-top:16px}.web{min-height:0;height:min(118vw,520px)}.web{--r:35px}.d-yt{left:28%;top:12%}.d-x{left:70%;top:40%}.d-note{left:32%;top:70%}.door b{font-size:23px}.door span{font-size:13px;white-space:normal;width:9.5em}}
+</style>
+<header class="hero" data-w="0">
+  <video class="bgv" id="v-neuron" src="neuron.mp4" poster="neuron.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <div class="name">BABYLONBU5TER</div>
+  <div class="say">
+    <h1>思考の回路を<br>つなぐ</h1>
+    <p>銀河を結ぶ網が、心の中で思考を結び、ウェブの上で誰かとつながる。</p>
+    <small>銀河の網と脳の神経の網の似かたは、<a href="https://www.frontiersin.org/articles/10.3389/fphy.2020.525731/full">F. Vazza、A. Feletti の2020年の研究(英語)</a>で比べられている。</small>
+  </div>
+  <nav class="web" aria-label="3つの入口"><svg aria-hidden="true"></svg>
+    <a class="door d-yt" href="#youtube"><i class="node"><canvas aria-hidden="true"></canvas></i><b>YouTube</b><span>ひとつの問いを、深く掘り下げる</span></a>
+    <a class="door d-x" href="#x"><i class="node"><canvas aria-hidden="true"></canvas></i><b>X</b><span>いま起きていることが、網を駆け抜ける</span></a>
+    <a class="door d-note" href="#note"><i class="node"><canvas aria-hidden="true"></canvas></i><b>note</b><span>言葉が生まれる、いちばん深い場所へ</span></a>
+  </nav>
+</header>
+
+<main>
+<style>
+/* YouTube=深度:冒頭のすぐ下。上にシナプスの映像の帯(音なし、繰り返し)を置き、題字は帯の下の暗い所に置く */
+.deep{padding:0 var(--pad) clamp(56px,7vw,92px);background:#000108}
+.yv{position:relative;isolation:isolate;display:flex;align-items:flex-end;height:clamp(360px,47vw,68vh);margin:0 calc(-1*var(--pad));padding:0 var(--pad) 6px}
+.yv .bgv{object-position:50% 34%}
+.yv::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#020a1f,#020a1f00 20%,#00010800 50%,#000108e6 82%,#000108)}
+.yh{width:100%}.yh h2,.yh p{text-shadow:0 0 14px #000108,0 0 5px #000108}
+.yh{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
+.deep h2{font-size:clamp(30px,3.6vw,48px);line-height:1.3}
+.yh p{margin-top:8px;color:#c9d3e2;max-width:34em}
+.yh .go:hover{background:var(--ink);color:#020a24}
+.tabs{display:flex;gap:4px 28px;margin-top:28px;border-bottom:1px solid var(--rule)}
+.tabs button{min-height:46px;padding:0 2px;background:none;border:0;border-bottom:1px solid #0000;margin-bottom:-1px;color:var(--soft);font:400 15px/1.3 "Zen Kaku Gothic New",sans-serif;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:#fff}.tabs [aria-selected=true]{color:#fff;font-weight:700;border-color:var(--cy)}
+.panels{min-height:262px}.thumbs .panels{min-height:392px}
+[role=tabpanel]{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);padding-top:32px}[role=tabpanel][hidden]{display:none}
+.lead{font-size:clamp(21px,2.2vw,29px);line-height:1.65}
+.lead+p{margin-top:14px;font-size:15px;color:#c9d3e2}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;align-content:start}
+.vids a{display:block;padding-top:12px;border-top:1px solid var(--rule);text-decoration:none;font-weight:700;font-size:15px;line-height:1.6;transition:border-color .3s}
+.vids a:hover{border-color:var(--cy)}.vids a:hover b{text-decoration:underline}
+.vids img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px}
+.vids b{display:block}.vids small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--soft)}
+@media(max-width:820px){.yv{display:block;height:auto;padding-top:60vw}.yv .bgv{height:62vw;bottom:auto}.yv::after{height:62.5vw;bottom:auto;background:linear-gradient(#020a1f,#020a1f00 22%,#00010800 60%,#000108)}.tabs{gap:4px 8px;justify-content:space-between}.tabs button{font-size:14px;padding:0}[role=tabpanel]{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:24px}.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.panels{min-height:0}}
+</style>
+<section class="deep" id="youtube" data-w="1">
+  <div class="yv"><video class="bgv" id="v-synapse" src="synapse.mp4" poster="synapse.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+  <div class="yh"><div><h2>思考の海に深く潜る</h2><p>YouTubeチャンネル「コア・シナプス」。私たちの意識を動かす見えない仕組みを、5つの回路で解き明かす。</p></div><a class="go" href="https://www.youtube.com/@BABYLONBU5TER_CS">YouTubeでチャンネルを開く</a></div></div>
+  <div class="tabs" role="tablist" aria-label="5つの回路">
+    <button type="button" role="tab" id="t-mind" aria-controls="p-mind" aria-selected="true">心と思考</button>
+    <button type="button" role="tab" id="t-history" aria-controls="p-history" aria-selected="false" tabindex="-1">歴史と文明</button>
+    <button type="button" role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" tabindex="-1">人とAI</button>
+    <button type="button" role="tab" id="t-digital" aria-controls="p-digital" aria-selected="false" tabindex="-1">デジタル時代</button>
+    <button type="button" role="tab" id="t-sound" aria-controls="p-sound" aria-selected="false" tabindex="-1">数と音</button>
+  </div>
+  <div class="panels">
+    <div role="tabpanel" id="p-mind" aria-labelledby="t-mind">
+      <div><p class="lead">「私」は、固定した何かではない。</p><p>見る、選ぶ、意味をつける、信じる。その絶え間ない循環の中でそのつど現れる現象だ。</p></div>
+      <ul class="vids">
+        <li><a href="https://www.youtube.com/watch?v=7hmguJWnd4c"><b>意識はあるのにNPCになる？</b><small>哲学的ゾンビを裏返した「最適化ゾンビ」</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=zBTeBC1ah5k"><b>賢い人ほど騙される「思考の7段階」</b><small>Lが実践した「はしごを降りる」メタ認知</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=FGEFIek7duo"><b>MBTIの源流にある、性格タイプの「本当の使い方」</b><small>ユングのタイプ論と影に眠るもう1人の自分</small></a></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="p-history" aria-labelledby="t-history" hidden>
+      <div><p class="lead">歴史は、まっすぐな線ではなく、寄せては返す波として現れる。</p><p>周期を知る目的は予言にはない。自分が今、波のどこに立っているかを確かめることにある。</p></div>
+      <ul class="vids">
+        <li><a href="https://www.youtube.com/watch?v=4In84Fje6Kw"><b>AIバブルは弾けるのか</b><small>50年周期の波と創造的破壊</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=i4QcJEiG8TQ"><b>預金封鎖の帳簿は、ずっと前から書かれていた</b><small>ラジオが告げた土曜日</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=JA6QGfedgb8"><b>紀元前2450年から現代まで</b><small>4500年の紛争と平和条約の記録</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=5u2InJcSSro"><b>プラトンの洞窟は壊れていない、所有者が変わっただけ</b><small>クラウドの領主たち</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=deWSGjAlAjk"><b>「2020年の分断」を予告した科学者が予測する未来</b><small>ターチンの歴史の数式</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=WKcKphL901Q"><b>なぜ繁栄は永遠に続かないのか</b><small>東西文明の800年周期と気候の歴史</small></a></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="p-ai" aria-labelledby="t-ai" hidden>
+      <div><p class="lead">知性は、長い時間をかけて人の外へ出ていった。</p><p>問われているのはAIが何をするかより、私たちが何を委ねず、最後に誰が考え、誰が確かめるかだ。</p></div>
+      <ul class="vids">
+        <li><a href="https://www.youtube.com/watch?v=FzUJL65O1NM"><b>シンギュラリティの楽園で失われるもの</b><small>最適化は幸福を知らない</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=-lPO7856z00"><b>攻殻機動隊のゴーストは、体の奥にはなかった</b><small>ネットは広大だわ</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=UxpSrDIUMiE"><b>マトリックスで世界を変えたのは、救世主ではなく鍵職人だった</b><small>扉は内側から開く</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=R7VtiRhdAok"><b>AIの最適化が届かない、人の選ぶ余白</b><small>愛は目的関数に書けない</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=lgBLQt0Opeg"><b>リーマン予想のAIの証明に人の理解はまだ追いつかない</b><small>読めない証明</small></a></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="p-digital" aria-labelledby="t-digital" hidden>
+      <div><p class="lead">檻は、外から作られるとは限らない。</p><p>快適さが壁になり、欲望が扉を閉ざす。構造を見るのは、画面の前で次の一手を自分で選び直すためだ。</p></div>
+      <ul class="vids">
+        <li><a href="https://www.youtube.com/watch?v=DYCdgoCeOo0"><b>AGIピルの先にあるCEOが治める国家という思想</b><small>赤い薬は、誰が配るのか</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=dp_0y19mH0s"><b>性格診断データから始まる「新しい選挙戦」の仕組み</b><small>ケンブリッジ・アナリティカと監視資本主義</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=uOhvq5M3L90"><b>SNSの集団心理は「悪意」ではなく「模倣」から生まれる</b><small>ルネ・ジラールからピーター・ティールへ</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=7_N8q6-zemE"><b>なぜ私たちは、心地よい牢獄から出られないのか</b><small>オーウェル・ハクスリー・フーコーと『マトリックス』</small></a></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="p-sound" aria-labelledby="t-sound" hidden>
+      <div><p class="lead">弦の長さを半分にすれば、音は1オクターブ上の同じ名前に還る。</p><p>数の比が響きになり、響きが形になり、形は円を描いて中心へ戻ってくる。</p></div>
+      <ul class="vids">
+        <li><a href="https://www.youtube.com/watch?v=Nv0siqdcfbc"><b>黄金比はなぜ人を惹きつけるのか</b><small>建物は凍った音楽だった</small></a></li>
+        <li><a href="https://www.youtube.com/watch?v=T_wxvAbwxp0"><b>音楽も曼荼羅も素数もAIも同じ「円」を描いていた</b><small>ケプラー・空海・素数の螺旋</small></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+/* X=瞬間:YouTubeとnoteの間。上下は黒へ溶かす。グレタ型の画面。HUD(左上の名前と場面番号、右上のタイムコード・SECTOR・SOURCE、四隅、スキャンライン)を常時表示。
+   点滅するBREAKING、赤い大見出し、白い小見出し、縁取りの字幕。照準は入れない。速さを許すのはここだけで、文字の雨は右側に限る */
+#x{padding:clamp(40px,5vw,64px) var(--pad) clamp(48px,6vw,80px);background:linear-gradient(#000108,#0105128c 150px,#010412b3 calc(100% - 170px),#000108)}
+.xh{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;margin-bottom:18px}
+#x h2{font-size:clamp(26px,2.8vw,36px);line-height:1.3}.xh p{color:#c9d3e2;font-size:15px}
+.xr{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:24px;align-items:stretch}
+.screen{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(90deg,#00060ef2 42%,#00060e99);--g:linear-gradient(#5ad2ffd9,#5ad2ffd9)}
+.screen::before{content:"";position:absolute;inset:2.2cqw;z-index:2;pointer-events:none;background:var(--g) 0 0/3cqw 1px,var(--g) 0 0/1px 3cqw,var(--g) 100% 0/3cqw 1px,var(--g) 100% 0/1px 3cqw,var(--g) 0 100%/3cqw 1px,var(--g) 0 100%/1px 3cqw,var(--g) 100% 100%/3cqw 1px,var(--g) 100% 100%/1px 3cqw;background-repeat:no-repeat}
+.screen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#00000047 2px 4px)}
+#rain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#0000 58%,#000 84%);mask-image:linear-gradient(90deg,#0000 58%,#000 84%)}
+.hud{position:absolute;top:4cqw;z-index:2;font-size:max(13px,1.15cqw);line-height:1.55;color:var(--cy);font-variant-numeric:tabular-nums}
+.hud b{display:block;font-weight:700;font-size:max(14px,1.5cqw);color:#fff}
+.hud.l{left:4.4cqw}.hud.r{right:4.4cqw;text-align:end;padding:.3em 0 .5em 1.4em;background:linear-gradient(90deg,#00060e00,#00060e 1.2em)}
+.hook{position:absolute;left:4.4cqw;right:38cqw;top:47%;transform:translateY(-54%);display:block;text-decoration:none}
+.brk{display:inline-block;padding:.1em .7em .15em;background:var(--red);color:#fff;font-weight:900;font-size:max(14px,1.7cqw);line-height:1.4;animation:blink 1.1s steps(1) infinite}
+.brk.q{background:none;color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy);animation:none}
+@keyframes blink{50%{background:#5c0a14}}
+.hook time{margin-left:1em;font-weight:700;font-size:max(13px,1.3cqw);font-variant-numeric:tabular-nums}
+.big{margin:.2em 0 .16em;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:max(30px,6.2cqw);line-height:1.16;color:var(--red);text-shadow:0 0 .4em #ff314766}
+.sub{font-weight:900;font-size:max(16px,2.5cqw);line-height:1.5;color:#fff}
+.cap{position:absolute;left:4.4cqw;right:30cqw;bottom:4.6cqw;z-index:2;text-align:center;font-weight:900;font-size:max(15px,2.7cqw);line-height:1.4;color:#fff;-webkit-text-stroke:.16em #000;paint-order:stroke fill;text-shadow:0 .06em .1em #000}
+.screen.cut>.hook,.screen.cut>.cap{animation:cut .28s steps(1)}
+@keyframes cut{0%{transform:translate(-14px,-54%);clip-path:inset(0 0 60% 0);opacity:.6}40%{transform:translate(12px,-54%);clip-path:inset(45% 0 10% 0)}75%{transform:translate(-4px,-54%);clip-path:none}}
+.screen.cut>.cap{animation-name:cut2}@keyframes cut2{0%{opacity:0}75%{opacity:1}}
+.scenes{display:grid;border-bottom:1px solid var(--rule)}
+.scenes button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-content:center;min-height:62px;padding:8px 0;background:none;border:0;border-top:1px solid var(--rule);color:var(--soft);font:400 14px/1.45 "Zen Kaku Gothic New",sans-serif;text-align:start;cursor:pointer}
+.scenes i{font-style:normal;color:var(--cy);font-variant-numeric:tabular-nums}.scenes b{font-weight:700}.scenes small{grid-column:2;font-size:13px}
+.scenes button:hover{color:#fff}.scenes [aria-selected=true]{color:#fff;border-top-color:var(--cy)}
+.end{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin-top:18px;font-size:14px;color:var(--soft)}
+#x .go{color:var(--cy)}#x .go:hover{background:var(--cy);color:#00131d}
+@media(max-width:820px){.xr{grid-template-columns:minmax(0,1fr);gap:0}.screen{aspect-ratio:4/5}.hook{right:4.4cqw;top:50%;transform:translateY(-62%)}#rain{-webkit-mask-image:linear-gradient(#0000 56%,#000 64%,#000 71%,#0000 79%);mask-image:linear-gradient(#0000 56%,#000 64%,#000 71%,#0000 79%)}.big{font-size:10.4cqw}.sub{font-size:4.6cqw}.cap{font-size:4.6cqw;bottom:9cqw;left:5cqw;right:5cqw}.hud{top:6cqw}.screen::before{inset:3cqw;background-size:5cqw 1px,1px 5cqw,5cqw 1px,1px 5cqw,5cqw 1px,1px 5cqw,5cqw 1px,1px 5cqw}.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}.scenes button{padding-left:4px}
+@keyframes cut{0%{transform:translate(-14px,-62%);clip-path:inset(0 0 60% 0);opacity:.6}40%{transform:translate(12px,-62%);clip-path:inset(45% 0 10% 0)}75%{transform:translate(-4px,-62%);clip-path:none}}}
+</style>
+<section id="x" data-w="2">
+  <div class="xh"><h2>Xの動画</h2><p>世界で起きたことの背景を、1〜2分で追う。</p></div>
+  <div class="xr"><div class="screen" id="screen" role="tabpanel" aria-label="選んだ動画">
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <p class="hud l"><b>CORE SYNAPSE</b>@BABYLONBU5TER<br><span id="sno">SCENE 01</span></p>
+    <p class="hud r"><b id="tc">T+00:00:00</b>SECTOR X<br><span id="ssrc">SOURCE ロイター</span></p>
+    <a class="hook" id="hook" href="https://x.com/BABYLONBU5TER/status/2135873499042574605">
+      <span class="brk" id="slab">BREAKING</span><time id="stime" datetime="2026-12-24T08:01+09:00">2026年12月24日 8:01</time>
+      <h3 class="big" id="sbig">中国 レアアース<br>全面禁輸を検討</h3>
+      <p class="sub" id="ssub">日本の半導体装置メーカーが、米中双方の規制に挟み撃ちされるかもしれない局面</p>
+    </a>
+    <p class="cap" id="scap">米議会が可決した対中半導体規制法案への<br>報復措置とみられる</p>
+  </div>
+  <div class="scenes" role="tablist" aria-label="最近の動画">
+    <button type="button" role="tab" aria-selected="true" data-lab="BREAKING" data-dt="2026-12-24T08:01+09:00" data-time="2026年12月24日 8:01" data-src="ロイター" data-h="中国 レアアース|全面禁輸を検討" data-s="日本の半導体装置メーカーが、米中双方の規制に挟み撃ちされるかもしれない局面" data-c="米議会が可決した対中半導体規制法案への|報復措置とみられる" data-href="https://x.com/BABYLONBU5TER/status/2135873499042574605"><i>01</i><b>中国 レアアース全面禁輸を検討</b><small>8:01</small></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-lab="REPORT" data-dt="2026-12-24T12:06+09:00" data-time="2026年12月24日 12:06" data-src="" data-h="ミエザの|小石モザイク" data-s="アリストテレスの学び舎から、神話の花園が目を覚ました" data-c="若きアレクサンドロス大王が|師のもとで学んだ場所" data-href="https://x.com/BABYLONBU5TER/status/2135934992203043097"><i>02</i><b>ミエザの小石モザイク</b><small>12:06</small></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-lab="REPORT" data-dt="2026-12-24T06:33+09:00" data-time="2026年12月24日 6:33" data-src="" data-h="甘樫丘の|龍の鏡" data-s="唐の「雲龍文八花鏡」が完全な形で国内初出土" data-c="飛鳥の尾根、木炭の闇に|封じられていた龍が目を覚ました" data-href="https://x.com/BABYLONBU5TER/status/2135851188709204268"><i>03</i><b>甘樫丘の龍の鏡</b><small>6:33</small></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-lab="REPORT" data-dt="2026-12-24T00:45+09:00" data-time="2026年12月24日 0:45" data-src="NHKニュース" data-h="AIの|読めない言葉" data-s="論文にあった理由は悪意ではない" data-c="言葉という「ボトルネック」の排除" data-href="https://x.com/BABYLONBU5TER/status/2135763851169993214"><i>04</i><b>AIの読めない言葉</b><small>0:45</small></button>
+  </div>
+  </div>
+  <div class="end"><a class="go" href="https://x.com/BABYLONBU5TER">Xで最新の投稿を見る</a><span>画面の見出しを押すと、その動画の投稿が開く。フォロワー5.7万人(2026年12月24日)</span></div>
+</section>
+
+<style>
+/* note=最深部:黒。網は届かない。言葉になる前の意味が「種子」として漂い、細い線で結ばれている(井筒俊彦の言語アラヤ識のイメージ。動画の「深層」の場面に合わせた)。
+   種子は区画全体に広がるが、文字の周りだけ薄くして、文字の裏をはっきりとは通さない */
+.abyss{isolation:isolate;padding:clamp(64px,9vw,120px) var(--pad) clamp(40px,6vw,80px);background:linear-gradient(#000108f2,#000 22vh)}
+.pen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+.nh{display:flex;flex-direction:column;align-self:start;padding-bottom:clamp(200px,24vw,340px)}
+.abyss h2{font-size:clamp(34px,4.2vw,58px);line-height:1.3}
+.abyss .lead{margin-top:16px;font-size:clamp(17px,1.5vw,20px);line-height:1.9;color:#c9d3e2;max-width:19em;text-shadow:0 0 10px #000,0 0 4px #000}
+.abyss h2,.notes h3,.notes small,.notes time{text-shadow:0 0 10px #000,0 0 4px #000}
+.abyss .go{margin-top:26px;align-self:start}.abyss .go:hover{background:var(--ink);color:#000}
+#seeds{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#0000,#000 150px,#000 92%,#0000);mask-image:linear-gradient(#0000,#000 150px,#000 92%,#0000)}
+.notes{border-top:1px solid #ffffff24}
+.notes a{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:0 20px;padding:15px 0 16px;border-bottom:1px solid #ffffff24;text-decoration:none;transition:border-color .3s}
+.notes a:hover{border-color:#fff}.notes a:hover h3{color:#fff}
+.notes h3{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#dfe6f2}
+.notes small{display:block;font-size:14px;line-height:1.65;color:var(--soft)}
+.notes time{font-size:14px;line-height:2.1;color:var(--soft);font-variant-numeric:tabular-nums}.notes i{display:block;font-style:normal;font-weight:700;font-size:13px;line-height:1.4;color:#ff6b7b}
+@media(max-width:820px){.pen{grid-template-columns:minmax(0,1fr)}.nh{padding-bottom:230px}.notes a{grid-template-columns:minmax(0,1fr)}.notes time{line-height:1.6}.notes i{display:inline;margin-left:10px}.notes li:nth-child(n+5){display:none}}
+</style>
+<section class="abyss" id="note" data-w="3">
+  <canvas id="seeds" aria-hidden="true"></canvas>
+  <div class="pen">
+    <div class="nh">
+      <h2>noteの文章</h2>
+      <p class="lead">いちばん深い場所。言葉になる前の意味が、種子のように沈んでいる。2023年から書き続けている。</p>
+      <a class="go" href="https://note.com/babylonbu5ter187">noteですべての記事を見る</a>
+    </div>
+    <ul class="notes">
+      <li><a href="https://note.com/babylonbu5ter187/n/n678776562de6"><time datetime="2026-12-12">2026年12月12日</time><div><h3>【後編】「日本は狙われている」と警告する者の正体</h3><small>矛と盾の境界に立つデジタル主権</small></div></a></li>
+      <li><a href="https://note.com/babylonbu5ter187/n/n7fbd2731a100"><time datetime="2026-11-19">2026年11月19日</time><div><h3>【前編】矛を知るものが盾を売る</h3><small>8200部隊と巨大ITがつくるサイバー新冷戦</small></div></a></li>
+      <li><a href="https://note.com/babylonbu5ter187/n/nccbd4b884222"><time datetime="2026-11-09">2026年11月9日</time><div><h3>マッチ売りの少女のマッチが灯す幻想</h3><small>AI時代の「分かりやすさ」</small></div></a></li>
+      <li><a href="https://note.com/babylonbu5ter187/n/n6b22142ff504"><time datetime="2026-10-30">2026年10月30日</time><div><h3>言葉は未来を引き寄せる秩序パラメータ</h3><small>ハーケンとフリストンを一つの分岐でつなぐ</small></div></a></li>
+      <li><a href="https://note.com/babylonbu5ter187/n/n5a26a9208691"><time datetime="2026-10-24">2026年10月24日<i>有料</i></time><div><h3>【後編】私も誰かにとっての「別世界」</h3><small>エヴァンゲリオンと多世界解釈から読み解く「他者」の深層</small></div></a></li>
+      <li><a href="https://note.com/babylonbu5ter187/n/n0e24b4885610"><time datetime="2026-10-03">2026年10月3日<i>有料</i></time><div><h3>ユングが警告した「水瓶座の時代」の過酷な試練</h3><small>「風の時代」の残酷な真実</small></div></a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+/* 底:いちばん深い所で、逆に明るくなる。黒から光へ抜け、主体と客体の境界を問う一文だけが残る */
+.zero{color:#0b1020;--soft:#46546b;--cy:#0068d6;--rule:#0b10202e;padding:0 var(--pad);background:linear-gradient(#000,#060d2e 12vh,#2a47a8 26vh,#9fbcf5 38vh,#eef4ff 50vh,#fff 62vh)}
+.zero blockquote{padding:58vh 0 clamp(56px,8vw,110px);text-align:center;font-size:clamp(27px,3.6vw,46px);letter-spacing:.1em;line-height:1.6}
+.sign{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 40px;padding:26px 0;border-top:1px solid var(--rule)}
+.sign h2{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:15px;line-height:1.75}
+.sign ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 26px}.sign li{font-size:14px;line-height:1.75;color:var(--soft)}
+footer{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding:8px 0 16px;font-size:14px}
+footer nav{display:flex;gap:24px}footer a{display:grid;place-items:center;min-height:44px}
+@media(max-width:820px){.sign{grid-template-columns:minmax(0,1fr)}.sign ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="zero" data-w="4">
+  <blockquote>思考の海に深く潜る。</blockquote>
+  <div class="sign"><h2>動画の作り方</h2><ul>
+    <li>企画から構成・台本まで1人で制作。推敲にAIを使い、最終判断はすべて自分で行う。</li>
+    <li>ナレーションは、自分の声の録音をもとに年齢とトーンを調整した音声。</li>
+    <li>映像とBGMは、AIツールとプログラムで指示と修正を重ねて作る。</li>
+    <li>本や一次資料、実体験をもとに「考える機会」を届ける。</li>
+  </ul></div>
+  <footer><span>© 2026 BABYLONBU5TER</span><nav><a href="https://www.youtube.com/@BABYLONBU5TER_CS">YouTube</a><a href="https://x.com/BABYLONBU5TER">X</a><a href="https://note.com/babylonbu5ter187">note</a></nav></footer>
+</section>
+</main>
+
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],PI=Math.PI,TAU=PI*2;
+let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647,G=()=>(R()+R()+R()+R()-2)*.86;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<820;
+const tabset=(tabs,on)=>tabs.forEach((t,i)=>{t.addEventListener('click',()=>go(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go((i+d+tabs.length)%tabs.length,1)}});
+  const go=(k,f)=>{tabs.forEach((x,j)=>{x.setAttribute('aria-selected',j===k);x.tabIndex=j===k?0:-1});if(f)tabs[k].focus();on(k)}});
+
+/* YouTube:5つの回路の切り替え。サムネは読み込めたときだけ出す(読み込めない場所では文字だけの目録になる) */
+{const panels=$$('.panels [role=tabpanel]');tabset($$('.tabs [role=tab]'),k=>panels.forEach((p,j)=>p.hidden=j!==k));
+  for(const a of $$('.vids a')){const im=new Image();im.alt='';im.loading='lazy';im.onload=()=>{a.prepend(im);$('#youtube').classList.add('thumbs')};im.src='https://i.ytimg.com/vi/'+a.href.split('v=')[1]+'/mqdefault.jpg'}}
+
+/* X:文字の雨(青白と赤。緑は使わない)。奥・中・手前の3層で、先頭は白、尾は消えていく */
+const GL='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789ABCDEF:=+<>'.split('');
+{const c=$('#rain'),x=c.getContext('2d'),sec=$('#screen');let w=0,h=0,cols=[],on=0,last=0,id=0;
+  const init=()=>{const d=Math.min(devicePixelRatio||1,3);w=sec.clientWidth;h=sec.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);x.textAlign='center';x.textBaseline='top';cols=[];
+    for(const[s,a,v,f]of[[12,.32,22,.4],[16,.58,16,.26],[24,.95,11,.1]])for(let i=Math.floor(w/s*f);i--;)cols.push({s,a,v:v*(.7+Math.random()*.6),x:Math.floor(Math.random()*w/s)*s+s/2,y:Math.floor(-Math.random()*h/s*1.6),t:0,g:'',c:Math.random()<.06?'#ff3147':'#5ad2ff'})};
+  const step=dt=>{x.globalCompositeOperation='destination-out';x.globalAlpha=1-Math.exp(-dt*1.5);x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';let fs=0;
+    for(const k of cols){k.t+=dt*k.v;if(k.t<1)continue;if(fs!==k.s){fs=k.s;x.font=`700 ${fs}px "Zen Kaku Gothic New",sans-serif`}x.globalAlpha=k.a;
+      while(k.t>=1){k.t--;if(k.g){x.clearRect(k.x-k.s/2,k.y*k.s,k.s,k.s);x.fillStyle=k.c;x.fillText(k.g,k.x,k.y*k.s)}
+        k.y++;if(k.y*k.s>h){k.y=Math.floor(-Math.random()*18);k.c=Math.random()<.06?'#ff3147':'#5ad2ff'}k.g=GL[Math.random()*GL.length|0];x.fillStyle='#fff';x.fillText(k.g,k.x,k.y*k.s)}}};
+  const loop=t=>{if(!on)return;step(Math.min(.05,(t-last)/1000));last=t;id=requestAnimationFrame(loop)};
+  const ready=()=>{init();for(let i=0;i<150;i++)step(.033)};
+  document.fonts.ready.then(()=>{ready();const rr=new ResizeObserver(()=>{if(sec.clientWidth!==w||sec.clientHeight!==h)ready()});rr.observe(sec);
+    const iv=new IntersectionObserver(e=>{on=e[0].isIntersecting&&!still;cancelAnimationFrame(id);if(on){last=performance.now();id=requestAnimationFrame(loop)}});iv.observe(sec)})}
+
+/* X:場面の切り替え(グリッチで切り替え、大見出しは乱れた文字が左から解けて現れる)と、経過時間 */
+{const scr=$('#screen'),big=$('#sbig'),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),br=s=>esc(s).replace('|','<br>');let run=0;
+  const decode=()=>{if(still)return;const me=++run,nodes=[...big.childNodes].filter(n=>n.nodeType===3),orig=nodes.map(n=>n.data),tot=orig.join('').length,t0=performance.now();
+    const f=t=>{if(me!==run)return;const p=(t-t0)/1000;let i=0;nodes.forEach((n,j)=>n.data=[...orig[j]].map(ch=>{const q=i++/tot;return ch===' '||p>q*.7+.3?ch:GL[Math.random()*45|0]}).join(''));if(p<1)requestAnimationFrame(f);else nodes.forEach((n,j)=>n.data=orig[j])};requestAnimationFrame(f)};
+  const tabs=$$('.scenes [role=tab]');
+  tabset(tabs,k=>{const d=tabs[k].dataset;run++;$('#sno').textContent='SCENE 0'+(k+1);$('#ssrc').textContent=d.src?'SOURCE '+d.src:'';const lab=$('#slab');lab.textContent=d.lab;lab.classList.toggle('q',d.lab!=='BREAKING');
+    const tm=$('#stime');tm.textContent=d.time;tm.dateTime=d.dt;big.innerHTML=br(d.h);big.setAttribute('aria-label',d.h.replace('|',''));$('#ssub').textContent=d.s;$('#scap').innerHTML=br(d.c);$('#hook').href=d.href;
+    scr.classList.remove('cut');void scr.offsetWidth;scr.classList.add('cut');decode()});
+  big.setAttribute('aria-label',big.textContent);
+  const io=new IntersectionObserver(e=>e[0].isIntersecting&&decode(),{threshold:.6});io.observe(scr);
+  const t00=performance.now(),two=n=>String(Math.floor(n)).padStart(2,'0');
+  setInterval(()=>{const s=(performance.now()-t00)/1000;$('#tc').textContent='T+'+two(s/3600)+':'+two(s/60%60)+':'+two(s%60)},1000)}
+
+/* note:種子の場面。動画「言葉になる前の意味」第4章の終わりの「広がる網」を、同じ配置・同じ素材(seed_sp / seed_g)・同じ描き方で移した。
+   13層の奥行きに種子を並べ、近い種子どうしをたわんだ線で結び、線の上を光が走る。区画に入ると、手前から奥へ網が広がる */
+{const c=$('#seeds'),x=c.getContext('2d'),sec=$('#note'),rng=s=>()=>{s=Math.imul(s^s>>>15,1|s);s=s+Math.imul(s^s>>>7,61|s)^s;return((s^s>>>14)>>>0)/4294967296};
+  const cl=v=>v<0?0:v>1?1:v,ss=(t,a,b)=>{const v=cl((t-a)/(b-a));return v*v*(3-2*v)};
+  const N=(()=>{const r=rng(31),P=[];for(let k=0;k<13;k++){const dd=1+k*.62,n=7+k*6;for(let i=0;i<n;i++)P.push([((i+.5+(r()-.5)*.8)/n*2-1)*(1250-k*18),(r()*2-1)*(420-k*10),dd,r()*6.28,r(),k])}
+    const E=[];P.forEach((a,i)=>{P.map((b,j)=>[Math.hypot(a[0]-b[0],a[1]-b[1])+Math.abs(a[2]-b[2])*120,j]).filter(q=>q[1]>i).sort((u,v)=>u[0]-v[0]).slice(0,2).forEach(([,j])=>E.push([i,j,r()]))});return{P,E,O:P.map((p,i)=>i).sort((a,b)=>P[b][2]-P[a][2])}})();
+  const glow=(col,a)=>{const o=document.createElement('canvas');o.width=o.height=128;const g=o.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,`rgba(${col},${a})`);q.addColorStop(.3,`rgba(${col},${a*.35})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(0,0,128,128);return o};
+  const GB=glow('120,190,255',.4),GG=glow('255,216,140',.4),SPRB=glow('205,235,255',1),IM={};let w=0,h=0,d=1,Z=[],Q=[],on=0,id=0,last=0,T=0,tin=still?999:-1;
+  const init=()=>{w=sec.clientWidth;h=sec.clientHeight;d=Math.min(devicePixelRatio||1,3);while(w*h*d*d>1.1e7&&d>1)d-=.25;c.width=w*d;c.height=h*d;const b=sec.getBoundingClientRect();
+    Z=[$('.nh>h2'),$('.nh>.lead'),$('.nh>.go'),$('.notes')].map(e=>{const q=e.getBoundingClientRect();return[q.left-b.left,q.top-b.top,q.right-b.left,q.bottom-b.top]})};
+  const near=(px,py)=>{let m=1e9;for(const[a,b,e,f]of Z){const dx=Math.max(a-px,0,px-e),dy=Math.max(b-py,0,py-f);m=Math.min(m,Math.hypot(dx,dy))}return .2+.8*Math.min(1,m/56)};
+  const step=dt=>{T+=dt;if(tin>=0&&tin<900)tin+=dt;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);if(!IM.b||tin<0)return;x.globalCompositeOperation='lighter';
+    const t=T,ks=Math.min(1.1,Math.max(.62,w/1920*1.25)),kx=Math.max(w/1920*1.1,.6),ky=h*.95/840,k=cl(tin/10),zz=1.9+(.95-1.9)*(1-Math.pow(1-k,1.8))+.02*Math.sin(t*.12);
+    N.P.forEach((p,i)=>{const f=1+(zz-1)/Math.pow(p[2],.75),sx=w/2+(p[0]*f+14*Math.sin(t*.25+p[3]))*kx,sy=h/2+(p[1]*f+8*Math.sin(t*.3+p[3]*2))*ky;Q[i]=[sx,sy,f,ss(tin,p[5]*.3,1.2+p[5]*.3)*near(sx,sy)]});
+    for(const[i,j,r]of N.E){const a=Q[i],b=Q[j],A=N.P[i],B=N.P[j],T0=1.2+Math.max(A[5],B[5])*.3+r*1.2,u=ss(tin,T0,T0+1.3);if(u<=0)continue;
+      const dd=(A[2]+B[2])/2,al=.72/Math.pow(dd,.9)*Math.min(a[3],b[3]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2+18/dd*ks;if(al<.012)continue;
+      x.strokeStyle=`rgba(150,210,255,${al.toFixed(3)})`;x.lineWidth=2.8/Math.pow(dd,.85)*ks;x.beginPath();x.moveTo(a[0],a[1]);
+      if(u>=1)x.quadraticCurveTo(mx,my,b[0],b[1]);else for(let s=.1;s<=u+1e-6;s+=.1)x.lineTo((1-s)**2*a[0]+2*s*(1-s)*mx+s*s*b[0],(1-s)**2*a[1]+2*s*(1-s)*my+s*s*b[1]);x.stroke();
+      if(u>=1){const hh=(t*.22+r)%1,px=(1-hh)**2*a[0]+2*hh*(1-hh)*mx+hh*hh*b[0],py=(1-hh)**2*a[1]+2*hh*(1-hh)*my+hh*hh*b[1],R=(8/dd+1.6)*ks;x.globalAlpha=.85/Math.sqrt(dd)*Math.sin(hh*3.14)*Math.min(a[3],b[3]);x.drawImage(SPRB,px-R,py-R,2*R,2*R);x.globalAlpha=1}}
+    for(const i of N.O){const p=N.P[i],q=Q[i];if(q[3]<=0||q[0]<-250||q[0]>w+250)continue;const s=.34*q[2]/p[2]*ks,gd=p[4]<.08,m=gd?IM.g:IM.b,R=170*s+3,c0=Math.cos(p[3]+.1*Math.sin(t*.3+p[3])),s0=Math.sin(p[3]+.1*Math.sin(t*.3+p[3]));
+      x.globalAlpha=q[3]*cl(1.25/p[2]+.14);x.setTransform(d,0,0,d,0,0);x.drawImage(gd?GG:GB,q[0]-R,q[1]-R,2*R,2*R);x.setTransform(d*c0*s,d*s0*s,-d*s0*s,d*c0*s,d*q[0],d*q[1]);x.drawImage(m,-m.width/2,-m.height/2)}
+    x.setTransform(d,0,0,d,0,0);x.globalAlpha=1};
+  const loop=t=>{if(!on)return;step(Math.min(.05,(t-last)/1000));last=t;id=requestAnimationFrame(loop)};
+  const img=(k,u)=>new Promise(r=>{const i=new Image();i.onload=()=>{IM[k]=i;r()};i.onerror=r;i.src=u});
+  Promise.all([img('b','seed_sp.png'),img('g','seed_g.png'),document.fonts.ready]).then(()=>{init();step(0);const rr=new ResizeObserver(()=>{if(sec.clientWidth!==w||sec.clientHeight!==h){init();step(0)}});rr.observe(sec);
+    const iv=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&tin<0)tin=0;on=v&&!still;cancelAnimationFrame(id);if(on){last=performance.now();id=requestAnimationFrame(loop)}else if(v)step(0)},{threshold:.12});iv.observe(sec)})}
+
+/* 背景の映像:見えている間だけ再生する。動きを減らす設定のときは再生せず、止めた1コマを見せる */
+const vok=[1,0,1];
+[['#v-neuron',0],['#v-synapse',1]].forEach(([q,m])=>{const v=$(q);vok[m]=1;v.addEventListener('error',()=>vok[m]=0);if(still){v.removeAttribute('autoplay');v.pause();return}
+  const iv=new IntersectionObserver(e=>{if(e[0].isIntersecting)v.play().catch(()=>{});else v.pause()});iv.observe(v)});
+
+/* AIの球の標準(動画で使っている描画をそのまま持ってきた。aiAgent=エージェント「群れ」。hodoke 0→1 で解けてまた球に戻る) */
+const AI_STD=(()=>{
+const hr=n=>{const x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)},TAU=6.283185307,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=v=>{v=cl(v);return v*v*(3-2*v)};
+const SP={};function sprite(rgb){if(SP[rgb])return SP[rgb];const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),G=q.createRadialGradient(32,32,0,32,32,32);G.addColorStop(0,`rgba(255,255,255,1)`);G.addColorStop(.16,`rgba(${rgb},.95)`);G.addColorStop(.45,`rgba(${rgb},.22)`);G.addColorStop(1,`rgba(${rgb},0)`);q.fillStyle=G;q.fillRect(0,0,64,64);return SP[rgb]=c}
+const dot=(g,x,y,r,a,rgb='170,222,255')=>{if(a<=.004)return;g.globalAlpha=Math.min(1,a);g.drawImage(sprite(rgb),x-r,y-r,2*r,2*r);g.globalAlpha=1};
+const rad=(g,x,y,r0,r1,st)=>{const G=g.createRadialGradient(x,y,r0,x,y,r1);st.forEach(([p,c])=>G.addColorStop(p,c));return G};
+const glow=(g,x,y,r,st)=>{g.fillStyle=rad(g,x,y,0,r,st);g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+const core=(g,x,y,r,a=1)=>glow(g,x,y,r,[[0,`rgba(255,255,255,${a})`],[.10,`rgba(232,246,255,${.9*a})`],[.26,`rgba(140,205,255,${.46*a})`],[.58,`rgba(56,130,235,${.16*a})`],[1,'rgba(30,80,190,0)']]);
+const drift=(t,R)=>Math.sin(t*.7)*R*.03;
+
+
+// ---- 本体「還流」
+function Epos(x,y,R){const ti=.27,ct=Math.cos(ti),st=Math.sin(ti);return(ps,ph,s)=>{const cc=Math.cos(ps),sg=Math.sin(ps)<0?-1:1;let rr,Y;if(cc>=0){rr=.53+.47*cc;Y=sg*Math.sqrt(Math.max(0,1-rr*rr))}else{const w=Math.asin(cl(-cc))/(Math.PI/2);rr=.53+.47*cc;Y=sg*(.848*Math.cos(w*Math.PI/2)+.461*w*Math.pow(1-w,3))}rr=.53+(rr-.53)*s;Y*=s;const X=rr*Math.cos(ph),Z=rr*Math.sin(ph);return[x+R*X,y-R*(Y*ct-Z*st*.92),Y*st+Z*ct]}}
+// o.form 0→1:現れる / o.flash 0〜1・o.flashP 0→1:届いて光る / 小さいとき(R<70)は線を減らして太くする
+function E(g,x,y,R,o={}){const t=o.t||0,al=o.alpha??1,fm=o.form??1,F0=o.flash||0,fp=o.flashP||0,sm=cl((78-R)/50),lw=1+sm*1.9;y+=drift(t,R);g.save();g.globalCompositeOperation='lighter';
+ glow(g,x,y,R*2,[[0,`rgba(70,150,245,${(.46+.3*F0)*al*fm})`],[.5,`rgba(36,100,220,${(.20+.2*F0)*al*fm})`],[1,'rgba(20,60,150,0)']]);
+ const P=Epos(x,y,R),seg=[],q1=sm>.3?30:84;
+ [[1,q1,q1/6,0],[1,sm>.3?0:150,25,1],[.62,sm>.3?8:30,5,2]].forEach(([s,n,w,m])=>{const M=m==1?44:64;for(let j=0;j<n;j++){const p0=(j+(m==1?.5:0))/n*TAU+t*.05,sp=hr(j*3.1+m*50),ed=cl(fm*1.45-.45*hr(j*6.7+m)),e2=ss(ed);if(e2<=0)continue;let pv=null;for(let k=0;k<=M;k++){const v=k/M;/* 軸の真ん中(v=.5)から上下へ伸びる */if(Math.abs(v-.5)*2>e2+.001){pv=null;continue}const ps=v*TAU,q=P(ps,p0+w/n*ps,s);if(pv){const u=((v+t*.10*(1+.3*sp)+sp)%1+1)%1,fr=fp>0?Math.exp(-Math.pow((Math.abs(v-.5)*2-fp*1.15)*7,2))*F0:0;seg.push([(pv[2]+q[2])/2,pv,q,Math.pow(u,7),m,fr])}pv=q}}});
+ seg.sort((a,b)=>a[0]-b[0]);
+ const col=()=>{const w=R*(.085+.03*F0),lg=g.createLinearGradient(x-w,0,x+w,0);lg.addColorStop(0,'rgba(120,200,255,0)');lg.addColorStop(.5,`rgba(235,248,255,${.72*al*fm})`);lg.addColorStop(1,'rgba(120,200,255,0)');g.save();g.fillStyle=lg;for(let k=-14;k<=14;k++){g.globalAlpha=Math.exp(-k*k/70);g.fillRect(x-w,y+k*R*.062-R*.031,2*w,R*.063)}g.restore();core(g,x,y,R*(.60+.55*F0),Math.min(1,(.78+.25*F0))*al*ss(fm*1.6))};
+ let done=false;for(const[z,p,q,u,m,fr]of seg){if(!done&&z>0){done=true;col()}const d=cl((z+1)/2);let b=m==0?.09+.56*d*d+.8*u*(.35+.65*d):m==1?.035+.15*d*d:.05+.16*d+.6*u;b+=fr*(.4+.6*d);const hot=Math.max(u*(m==1?0:1),fr);g.strokeStyle=`rgba(${hot>.45?'240,250,255':d>.6?'168,218,255':'96,165,245'},${cl(b)*al})`;g.lineWidth=R*(m==1?.0024:.0032+.0040*d+.0065*hot)*lw;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}
+ if(!done)col();
+ for(let j=0;j<120;j++){const s=[1,1,.7][j%3],ps=((hr(j*2.7)+t*.10)%1)*TAU;if(Math.abs(ps/TAU-.5)*2>fm*1.02)continue;const q=P(ps,hr(j*9.3)*TAU+t*.05,s),d=cl((q[2]+1)/2);dot(g,q[0],q[1],R*(.011+.024*d)*(1+sm),(.25+.7*d)*al*(1-sm*.6))}
+ if(F0>0){const wr=R*(1+.55*fp);g.strokeStyle=`rgba(200,238,255,${.55*F0*(1-fp)*al})`;g.lineWidth=R*.012;g.beginPath();g.arc(x,y,wr,0,TAU);g.stroke()}
+ g.restore()}
+
+// ---- エージェント「群れ」:粒が集まった球。hodoke 0→1 で帯になって解け、一周してまた球に戻る(0と1は同じ、完全な球)
+let FP=null;const Finit=()=>{if(FP)return;FP=[];const N=9600;for(let i=0;i<N;i++){const v=1-2*(i+.5)/N,a=i*2.399963,r=Math.sqrt(1-v*v),s=hr(i*1.37)<.76?1-.03*hr(i*2.9):Math.cbrt(hr(i*3.9))*.95;FP.push([r*Math.cos(a)*s,v*s,r*Math.sin(a)*s,hr(i*5.3),hr(i*7.9),hr(i*11.3)])}};
+// o.hodoke 0→1:解けて戻る / o.form 0→1:散った粒が集まって球になる / o.flash・o.flashP:届いて光る / 小さいとき(R<70)は粒を減らして大きくし、輪郭の線を足す
+function F(g,x,y,R,o={}){Finit();const P0=Epos(0,0,1),t=o.t||0,al=o.alpha??1,fm=o.form??1,F0=o.flash||0,fp=o.flashP||0,sm=cl((78-R)/50),keep=sm>.6?.17:sm>.25?.34:sm>0?.7:1.1,sz=1+sm*1.5;
+ const hd=cl(o.hodoke||0),mm=ss((hd-.10)/.34)*ss((.97-hd)/.34);y+=drift(t,R);g.save();g.globalCompositeOperation='lighter';const ho=o.from==='hontai',f3=ho?1:ss(fm),cf=ho?.62+.38*ss(fm*1.5-.5):ss(fm*1.5-.5);glow(g,x,y,R*1.9,[[0,`rgba(70,150,245,${(.46+.3*F0)*al*f3})`],[.5,`rgba(36,100,220,${(.20+.2*F0)*al*f3})`],[1,'rgba(20,60,150,0)']]);core(g,x,y,R*(.74+.55*F0),Math.min(1,.80+.2*F0)*al*cf*(1-.72*mm));
+ const rot=t*.11,c=Math.cos(rot),s=Math.sin(rot);for(let i=0;i<FP.length;i++){const p=FP[i];if(p[5]>keep)continue;let X=p[0]*c+p[2]*s,Y=p[1],Z=-p[0]*s+p[2]*c;const n1=Math.sin(X*2.4+t*.7+Y*2),n2=Math.sin(Y*2.8-t*.6+Z*2),n3=Math.sin(Z*2.5+t*.5-X*2),rr=Math.hypot(X,Y,Z);X+=n2*.013;Y+=n3*.013;Z+=n1*.013;
+  let a=1;if(hd>0&&hd<1){
+   // 粒の6割は帯(A)になって一周し、4割は内側でふくらんで散る(B)。帯も戻りぎわに雲へ広がる。w=0・1 で元の場所なので必ず球に戻る
+   const pj=(1-(p[0]*c+p[2]*s)*.8-p[1]*.6)/2,st=cl(pj)*.30+p[3]*.10,w=cl((hd-st)/.60);
+   if(w>0&&w<1){const ma=ss(w/.34)*ss((1-w)/.40),f=Math.floor(p[4]*7),th=.64-TAU*ss(w),wd=.07+.13*Math.pow(Math.abs(p[5]*2-1),2),ro=.42+(1.06+.055*f)*Math.pow(Math.sin(Math.PI*w),.8)+(p[5]-.5)*wd*2,wob=.10*Math.sin(th*3+f*1.7+t*.5);
+    const Qx=(ro+wob)*Math.cos(th),Qy=(ro+wob)*Math.sin(th)*.74+(p[3]-.5)*.10,Qz=Math.sin(th+f*.5)*(.30+.09*f),ax=X+(Qx-X)*ma,ay=Y+(Qy-Y)*ma,az=Z+(Qz-Z)*ma;
+    const mb=ss(w/.36)*ss((1-w)/.46),an=TAU*ss(w),ca=Math.cos(an),sa=Math.sin(an),ex=1+mb*(.02+.62*p[4]*p[4]*p[4]),x1=(X*ca+Z*sa)*ex,bz=(-X*sa+Z*ca)*ex,bx=x1+mb*.14*Math.sin(Y*4+an+p[4]*2),by=Y*(1+mb*(.02+.28*p[4]*p[4]))+mb*.12*Math.sin(x1*3+an);
+    const sg=(p[3]*7.13)%1<.38,gm=sg?1:ss((w-.66-.10*p[5])/.24);X=ax+(bx-ax)*gm;Y=ay+(by-ay)*gm;Z=az+(bz-az)*gm;a=sg?1-.30*mb:1+.60*ma*(1-gm)}
+  }
+  let hot=0;if(F0>0){hot=Math.exp(-Math.pow((rr*(.75+.25*Math.abs(X))-fp*1.15)*7,2))*F0;const pu=1+.09*hot;X*=pu;Y*=pu;Z*=pu}
+  if(fm<1){const w=ss(fm*1.7-.7*p[5]),q=1-w,an=q*2.6,ca=Math.cos(an),sa=Math.sin(an),far=1+q*(1.6+3.2*p[4]);if(o.from==='hontai'){const h=P0(p[3]*TAU,p[4]*TAU+t*.05,p[5]<.75?1:.62),pf=1+.42*Math.sin(w*Math.PI)*(.3+p[4]);X=(h[0]*q+X*w)*pf;Y=(-h[1]*q+Y*w)*pf;Z=(h[2]*q+Z*w)*pf;a*=ss(fm*4-p[3]*.8)*(.75+.25*w)}else{const X1=(X*ca+Z*sa)*far+q*q*1.3*(p[3]-.5),Z1=(-X*sa+Z*ca)*far;X=X1;Z=Z1;Y=Y*(1+q*1.1*p[4])+q*q*(p[5]-.5)*.9;a*=ss(fm*2.2-p[3]*.7)*(.35+.65*w)}}
+  const d=cl((Z+1)/2),wv=Math.pow(Math.max(0,Math.sin(X*3.1+Y*2.2+Z*2.4-t*1.1)),3),r=R*(.0056+.0072*d+.0095*wv*d+.0055*hot)*sz;dot(g,x+R*X,y-R*Y,r*1.5,a*(.20+.54*d+.55*wv+.42*hot)*al,wv>.55||hot>.4?'226,244,255':d>.55?'160,214,255':'84,156,245')}
+ if(sm>0){g.strokeStyle=`rgba(150,210,255,${.55*sm*al*(1-.9*mm)})`;g.lineWidth=Math.max(.8,R*.03);g.beginPath();g.arc(x,y,R*.99,0,TAU);g.stroke()}
+ if(F0>0){const wr=R*(1+.55*fp);g.strokeStyle=`rgba(200,238,255,${.45*F0*(1-fp)*al})`;g.lineWidth=R*.012;g.beginPath();g.arc(x,y,wr,0,TAU);g.stroke()}
+ g.restore()}
+function H(g,x,y,R,k,o={}){if(k<=0)return E(g,x,y,R,o);if(k>=1)return F(g,x,y,R,o);const a=o.alpha??1;const ea=1-ss((k-.04)/.50);if(ea>0)E(g,x,y,R,{...o,alpha:a*ea});F(g,x,y,R,{...o,alpha:a*ss(k/.12),form:Math.min(.999,k),from:'hontai'})}
+return{E,F,H,dot,hr}})();
+const aiHontai=AI_STD.E,aiAgent=AI_STD.F,aiHenshin=AI_STD.H;
+const aiHodoke=(t,t0,d=7.2)=>Math.min(1,Math.max(0,(t-t0)/d)),aiHodokeLoop=(t,T=8.4)=>aiHodoke(((t%T)+T)%T,T*.14,T*.86);
+
+/* 冒頭:3つの入口。印はAIエージェントの球。ふだんは球のまま、順番に1つずつ解けてまた球に戻る(30秒で一巡)。入口に触れたときも1回解ける */
+const web=$('.web'),svg=$('svg',web),nodes=$$('.node',web),HD=7.2;
+const ag=nodes.map((n,i)=>({c:$('canvas',n),i,s:2+i*10,n:32+i*10}));let agq=Math.min(devicePixelRatio||1,2),agR=44;
+const agSize=()=>{agR=parseFloat(getComputedStyle(web).getPropertyValue('--r'))||44;for(const a of ag){a.c.width=Math.round(agR*4.4*agq);a.c.height=Math.round(agR*4*agq)}};
+const agDraw=t=>{for(const a of ag){if(t>=a.s+HD){a.s=a.n;while(a.s<t+1.5)a.s+=30;a.n=a.s+30}
+  const g=a.c.getContext('2d');g.clearRect(0,0,a.c.width,a.c.height);aiAgent(g,agR*2.3*agq,agR*2*agq,agR*agq,{t:t+a.i*37,hodoke:still?0:aiHodoke(t,a.s,HD)})}};
+ag.forEach(a=>{const go=()=>{const t=performance.now()/1e3;if(t<a.s-.5){a.n=a.s;a.s=t}};const d=a.c.closest('.door');d.addEventListener('pointerenter',go);d.addEventListener('focus',go)});
+const thread=()=>{const b=web.getBoundingClientRect(),c=nodes.map(o=>{const r=o.getBoundingClientRect();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]});let s='';
+  for(const[i,j]of[[0,1],[1,2]]){const dx=c[j][0]-c[i][0],dy=c[j][1]-c[i][1],l0=Math.hypot(dx,dy),x=dx/l0,y=dy/l0,e=agR+10,p=[c[i][0]+x*e,c[i][1]+y*e],q=[c[j][0]-x*e,c[j][1]-y*e],l=l0-2*e;if(l<8)continue;
+        for(const k of[-.09,.11]){const d=`M${p}Q${(p[0]+q[0])/2-y*l*k} ${(p[1]+q[1])/2+x*l*k} ${q}`;s+=`<path d="${d}"/>`+(k>0?`<path class="run" pathLength="100" style="animation-delay:${-i*2}s" d="${d}"/>`:'')}}
+  svg.innerHTML=s};
+const ro=new ResizeObserver(()=>{agSize();thread();if(still)agDraw(0)});ro.observe(web);
+if(!still){let on=false,vis=true,last=0,cost=0,nf=0;
+  const loop=now=>{if(!vis){on=false;return}requestAnimationFrame(loop);if(now-last<30)return;last=now;const t0=performance.now();agDraw(now/1e3);
+    /* 重い端末では、球の解像度を下げて粒を減らす */
+    if(agq>1&&++nf>12){cost+=performance.now()-t0;if(nf==52){if(cost/40>9){agq=1;agSize()}}}};
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!on){on=true;requestAnimationFrame(loop)}}).observe(web)}
+
+/* 網:銀河の大規模構造のように、空洞を囲んで節と糸が集まる。太い節には神経細胞のような枝を付ける */
+const cv=$('#sky'),gl=cv.getContext('webgl',{alpha:false,antialias:true});
+const fail=()=>document.documentElement.classList.add('nogl');cv.addEventListener('webglcontextlost',fail);
+if(!gl)fail();else{
+const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i--;){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u,a:n=>gl.getAttribLocation(p,n)}};
+const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);return b};
+const D=18,node=[],P=[],L=[],K=TAU*2/D;
+for(let i=0;i<14000&&node.length<(small?230:340);i++){const x=(R()-.5)*32,y=(R()-.5)*22,z=R()*D,g=Math.sin(x*K)*Math.cos(y*K)+Math.sin(y*K)*Math.cos(z*K)+Math.sin(z*K)*Math.cos(x*K);
+  if(Math.abs(g)>.42)continue;let ok=1;for(const n of node){let w=Math.abs(n[2]-z);w=Math.min(w,D-w);if(Math.hypot(n[0]-x,n[1]-y,w)<1.25){ok=0;break}}if(ok)node.push([x,y,z,R()**3])}
+const pt=(x,y,z,b,t,f,s)=>P.push(x,y,z,b,t,f,s),seg=(p,q,b,t0,t1,f,s0,s1)=>L.push(...p,b,t0,f,s0,...q,b,t1,f,s1);
+const used=new Set();
+node.forEach((n,i)=>{
+  const near=node.map((m,j)=>{let dz=m[2]-n[2];dz-=D*Math.round(dz/D);return[Math.hypot(m[0]-n[0],m[1]-n[1],dz),j,dz]}).filter(e=>e[1]!==i&&e[0]<4.4).sort((a,b)=>a[0]-b[0]).slice(0,2+(n[3]>.2)+(n[3]>.5));
+  for(const[l,j,dz]of near){const id=i<j?i+'_'+j:j+'_'+i;if(used.has(id))continue;used.add(id);
+    const m=node[j],e=[m[0],m[1],n[2]+dz],c=[0,1,2].map(k=>(n[k]+e[k])/2+G()*l*.2),f=R(),at=(t,o,w)=>[0,1,2].map(k=>(1-t)**2*n[k]+2*t*(1-t)*c[k]+t*t*e[k]+o[k]*w*Math.sin(PI*t));
+    const cnt=Math.round(l*(small?44:120));for(let q=0;q<cnt;q++){const t=R(),w=.015+.09*Math.abs(2*t-1)**4,p=at(t,[0,0,0],0);pt(p[0]+G()*w,p[1]+G()*w,p[2]+G()*w,n[2],t,f,.26+R()*.46)}
+    for(let h=0;h<5;h++){const o=[G(),G(),G()];let a=at(0,o,.14);for(let q=1;q<=28;q++){const b=at(q/28,o,.14);seg(a,b,n[2],(q-1)/28,q/28,f,.2,.2);a=b}}}
+  const M=n[3];for(let q=0;q<30+M*(small?150:380);q++){const r=(.03+.34*M)*R()**1.6,u=R()*TAU,w=Math.acos(2*R()-1);pt(n[0]+r*Math.sin(w)*Math.cos(u),n[1]+r*Math.cos(w),n[2]+r*Math.sin(w)*Math.sin(u),n[2],-1,R(),.26+R()*.5)}
+  pt(n[0],n[1],n[2],n[2],-1,R(),2.6+M*8);
+  if(M>.12)for(let b=0;b<5+M*6;b++){const grow=(p,d,len,s)=>{for(let q=0;q<9;q++){d=d.map(v=>v+G()*.35);const l=Math.hypot(...d),e=p.map((v,k)=>v+d[k]/l*len/9);seg(p,e,n[2],9,9,0,s*(1-q/9.5),s*(1-(q+1)/9.5));p=e;if(q===3&&len>.4)grow(p,d.map(v=>v+G()*1.4),len*.6,s*.6)}};grow(n.slice(0,3),[G(),G(),G()],.5+M*1.1,.55)}
+});
+for(let i=0;i<(small?2400:7000);i++){const z=R()*D;pt((R()-.5)*44,(R()-.5)*30,z,z,9,R(),.16+R()*.3)}
+const fog=[];node.filter(n=>n[3]>.3).slice(0,small?14:22).forEach((n,i)=>fog.push(n[0],n[1],n[2],n[2],9,R(),i%3?230:130));
+const NP=P.length/7,NL=L.length/7,NF=fog.length/7,bP=buf(P),bL=buf(L),bF=buf(fog);
+const W1=prog(`attribute vec3 p;attribute vec4 q;uniform float uC,uT,uA,uF,uP,uX;uniform vec2 uO;varying vec2 v;varying float vd;const float D=18.;
+void main(){float b=mod(q.x-uC,D),d=b+p.z-q.x,x=fract(uT*.05+q.z)*1.8-.4-q.y,pu=q.y<0.||q.y>2.?0.:exp(-x*x*260.);
+float f=smoothstep(1.1,4.4,d)*(1.-smoothstep(D*.42,D*.97,b));vec2 e=p.xy-uO;gl_Position=vec4(e.x*uF/uA,e.y*uF,0.,d);
+float s=q.w;vd=d;gl_PointSize=clamp(s*uP/max(d,.3)*(1.+pu*1.4),1.,uX);
+v=vec2(f*(q.y<0.?.8:.42+pu*1.9),q.y<0.?1.:0.);if(s<.45)v.x*=s*2.6+.2;}`,`precision highp float;varying vec2 v;varying float vd;uniform float uM,uL,uI,uD;uniform vec3 uTi;
+void main(){float a=1.;vec2 c=gl_PointCoord-.5;if(uL<.5)a=max(0.,exp(-dot(c,c)*30.)-.00055);a*=v.x*uI;
+{vec3 b=mix(mix(vec3(.7,.92,1.),vec3(.22,.52,1.),smoothstep(3.,8.,vd)),vec3(.42,.34,.98),smoothstep(8.,14.,vd));b=mix(uTi,b,uD);
+vec3 k=mix(mix(b,vec3(1.),clamp(v.x*.45,0.,.7)*(1.-.6*uD*smoothstep(3.,9.,vd))),vec3(1.,.95,.84),v.y);gl_FragColor=vec4(k*a*(1.+.45*uD*(1.-smoothstep(3.,8.,vd))),0.);}}`);
+
+let W,H,dp=Math.min(devicePixelRatio||1,3),sc=scrollY,mx=0,my=0,ox=0,oy=0,slow=0,last=0,cut=0;
+const maxP=gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1];
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
+const worlds=$$('[data-w]').map(el=>({el,m:+el.dataset.w}));
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.SCISSOR_TEST);
+for(const n of['p','q'])gl.enableVertexAttribArray(W1.a(n));
+const useWeb=b=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(W1.a('p'),3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(W1.a('q'),4,gl.FLOAT,false,28,12)};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const draw=now=>{
+  const t=still?40:now/1000+20;W=cv.clientWidth;H=cv.clientHeight;const w=Math.round(W*dp),h=Math.round(H*dp);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  sc+=(scrollY-sc)*(still?1:.1);ox+=(mx-ox)*.04;oy+=(my-oy)*.04;gl.viewport(0,0,w,h);
+  const U=W1.u;gl.useProgram(W1.p);gl.uniform1f(U.uC,sc*.004+(still?0:t*.05));gl.uniform1f(U.uT,t%600);gl.uniform1f(U.uA,W/H);gl.uniform1f(U.uF,W<H?1.25:1.7);gl.uniform2f(U.uO,ox*1.2+Math.sin(t*.03)*.4,-oy*.8+Math.cos(t*.024)*.25);
+  for(const{el,m}of worlds){const r=el.getBoundingClientRect(),y0=Math.max(0,r.top),y1=Math.min(H,r.bottom);if(y1<=y0)continue;
+    gl.scissor(0,Math.round((H-y1)*dp),w,Math.ceil((y1-y0)*dp)+1);
+    gl.clearColor(...[[.008,.03,.1,1],[.008,.03,.1,1],[.008,.03,.1,1],[0,0,0,1],[1,1,1,1]][m]);gl.clear(gl.COLOR_BUFFER_BIT);if(m>3||(m<2&&vok[m]))continue;
+    /* noteでは、区画が画面を占めるにつれて網が消え、黒だけが残る */
+    const k=m===3?clamp(r.top/H*1.4-.1):1;if(k<=0)continue;gl.uniform1f(U.uM,0);
+    gl.uniform1f(U.uD,0);if(m<1){useWeb(bF);gl.uniform1f(U.uX,maxP);gl.uniform1f(U.uP,h*.028);gl.uniform1f(U.uL,0);gl.uniform1f(U.uI,.8);gl.uniform3f(U.uTi,.10,.19,.84);gl.drawArrays(gl.POINTS,0,NF)}
+    gl.uniform3f(U.uTi,...[[.32,.58,1],[.28,.5,1],[.22,.6,1],[.25,.45,1]][m]);gl.uniform1f(U.uD,0);
+    useWeb(bL);gl.uniform1f(U.uL,1);gl.uniform1f(U.uP,1);gl.uniform1f(U.uI,[1.3,.9,1.1,.7*k][m]);gl.drawArrays(gl.LINES,0,NL);
+    useWeb(bP);gl.uniform1f(U.uL,0);gl.uniform1f(U.uX,34*dp);gl.uniform1f(U.uP,h*.0165);gl.uniform1f(U.uI,[1.9,1.2,1.5,.9*k][m]);gl.drawArrays(gl.POINTS,0,NP)}
+  /* 描画が重い端末でだけ、解像度を少し下げる */
+  if(!still){const d=now-last;last=now;if(d<200)slow=slow*.95+d*.05;if(slow>80&&!cut&&now>8000){cut=1;dp=Math.max(1.5,dp*.8)}requestAnimationFrame(draw)}
+};
+if(still){const go=()=>requestAnimationFrame(draw);addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go()}else requestAnimationFrame(draw);
+}
+}
+</script>
+</body>
+</html>
