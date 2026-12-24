@@ -285,7 +285,7 @@ const tabset=(tabs,on)=>tabs.forEach((t,i)=>{t.addEventListener('click',()=>go(i
 
 /* YouTube:5つの回路の切り替え。サムネは読み込めたときだけ出す(読み込めない場所では文字だけの目録になる) */
 {const panels=$$('.panels [role=tabpanel]');tabset($$('.tabs [role=tab]'),k=>panels.forEach((p,j)=>p.hidden=j!==k));
-  for(const a of $$('.vids a')){const im=new Image();im.alt='';im.loading='lazy';im.onload=()=>{a.prepend(im);$('#youtube').classList.add('thumbs')};im.src='https://i.ytimg.com/vi/'+a.href.split('v=')[1]+'/mqdefault.jpg'}}
+  for(const a of $$('.vids a')){const im=new Image();im.alt='';im.decoding='async';im.onload=()=>{a.prepend(im);$('#youtube').classList.add('thumbs')};im.src='https://i.ytimg.com/vi/'+a.href.split('v=')[1]+'/mqdefault.jpg'}}
 
 /* X:文字の雨(青白と赤。緑は使わない)。奥・中・手前の3層で、先頭は白、尾は消えていく */
 const GL='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789ABCDEF:=+<>'.split('');
