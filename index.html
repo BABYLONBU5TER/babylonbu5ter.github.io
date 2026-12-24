@@ -75,6 +75,7 @@ h1{font-weight:800;font-size:clamp(40px,5.6vw,80px);line-height:1.25}
 .web path{fill:none;stroke:#cfe8ff;stroke-width:2;opacity:.95;stroke-linecap:round;filter:drop-shadow(0 0 3px #7fbcff) drop-shadow(0 0 9px #3f8cffb3)}
 .web .run{stroke:#fff;stroke-width:3;opacity:1;stroke-linecap:round;stroke-dasharray:3 97;animation:run 6s linear infinite}
 @keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.web .rev{animation-direction:reverse}
 .door{position:absolute;isolation:isolate;transform:translate(-50%,-7px);display:grid;justify-items:center;text-align:center;text-decoration:none;line-height:1.6;white-space:nowrap}
 .door::after{content:"";position:absolute;z-index:-1;inset:calc(var(--r) + 14px) -34px -14px;background:radial-gradient(closest-side,#000000f2 55%,#00000000)}
 .node{position:relative;width:14px;height:14px}
@@ -460,7 +461,7 @@ const agDraw=t=>{if(ag0==null&&!still){ag0=t;ag.forEach(a=>{a.s=hov?1e9:t+7+a.i*
 ag.forEach(a=>{const go=()=>{const t=performance.now()/1e3;if(a.f>=1&&(t<a.s-.5||t>=a.s+HD)){if(!hov)a.n=a.s;a.s=t}};const d=a.c.closest('.door');d.addEventListener('pointerenter',go);d.addEventListener('focus',go)});
 const thread=()=>{const b=web.getBoundingClientRect(),c=nodes.map(o=>{const r=o.getBoundingClientRect();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]});let s='';
   for(const[i,j]of[[0,1],[1,2]]){const dx=c[j][0]-c[i][0],dy=c[j][1]-c[i][1],l0=Math.hypot(dx,dy),x=dx/l0,y=dy/l0,e=agR+10,p=[c[i][0]+x*e,c[i][1]+y*e],q=[c[j][0]-x*e,c[j][1]-y*e],l=l0-2*e;if(l<8)continue;
-        for(const k of[-.09,.11]){const d=`M${p}Q${(p[0]+q[0])/2-y*l*k} ${(p[1]+q[1])/2+x*l*k} ${q}`;s+=`<path d="${d}"/>`+(k>0?`<path class="run" pathLength="100" style="animation-delay:${-i*2}s" d="${d}"/>`:'')}}
+        for(const k of[-.09,.11]){const d=`M${p}Q${(p[0]+q[0])/2-y*l*k} ${(p[1]+q[1])/2+x*l*k} ${q}`;s+=`<path d="${d}"/><path class="run${k>0?'':' rev'}" pathLength="100" style="animation-delay:${-i*2-(k>0?0:3)}s" d="${d}"/>`}}
   svg.innerHTML=s};
 const ro=new ResizeObserver(()=>{agSize();thread();if(still)agDraw(0)});ro.observe(web);
 if(!still){let on=false,vis=true,last=0,cost=0,nf=0;
