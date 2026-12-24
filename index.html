@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BABYLONBU5TER">
 <meta name="twitter:image" content="https://babylonbu5ter.github.io/ogp.jpg">
-<meta name="theme-color" content="#02081a">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -31,7 +31,7 @@
    共通の約束:見出しは明朝、線は1px、文字の裏に背景を通さない、アクセント色は1場面に1色 */
 :root{color-scheme:dark;--ink:#e8edf6;--soft:#9aa6b8;--cy:#5ad2ff;--red:#ff3147;--rule:#bfe4ff2e;--w:1140px;--pad:max(16px,calc((100vw - var(--w))/2),5vw)}
 *{box-sizing:border-box;min-width:0}
-html{background:#02081a;scroll-behavior:smooth}
+html{background:#000000;scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
 /* 深度の目盛り:画面の右端に、今いる区画を示す細い線と光る点。スクロールで点が下がる。底では消える */
 .depth{position:fixed;z-index:5;right:max(8px,calc(var(--pad)/2 - 36px));top:50%;height:min(300px,38vh);transform:translateY(-50%);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:12px;line-height:1;transition:opacity .4s,visibility .4s}
@@ -64,7 +64,7 @@ h1,h2,h3,p,.lead{text-wrap:pretty;word-break:auto-phrase}
    入口の印はAIエージェントの球「群れ」(粒が集まった球。動画の標準と同じ描き方) */
 .hero{min-height:max(100vh,620px);min-height:max(100svh,620px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;padding:0 var(--pad) 24px;isolation:isolate}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#02081a00 72%,#020a1f),linear-gradient(90deg,#02081af2 22%,#02081a8c 44%,#02081a26 62%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#00000000 72%,#000000),linear-gradient(90deg,#000000f2 22%,#0000008c 44%,#00000026 62%)}
 .name{grid-column:1/-1;font-weight:700;font-size:17px;padding:22px 0}
 .say{align-self:center;padding-bottom:8vh}
 h1{font-weight:800;font-size:clamp(40px,5.6vw,80px);line-height:1.25}
@@ -76,7 +76,7 @@ h1{font-weight:800;font-size:clamp(40px,5.6vw,80px);line-height:1.25}
 .web .run{stroke:#fff;stroke-width:2;opacity:1;stroke-linecap:round;stroke-dasharray:3 97;animation:run 6s linear infinite}
 @keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 .door{position:absolute;isolation:isolate;transform:translate(-50%,-7px);display:grid;justify-items:center;text-align:center;text-decoration:none;line-height:1.6;white-space:nowrap}
-.door::after{content:"";position:absolute;z-index:-1;inset:calc(var(--r) + 14px) -34px -14px;background:radial-gradient(closest-side,#02081af2 55%,#02081a00)}
+.door::after{content:"";position:absolute;z-index:-1;inset:calc(var(--r) + 14px) -34px -14px;background:radial-gradient(closest-side,#000000f2 55%,#00000000)}
 .node{position:relative;width:14px;height:14px}
 .node::before{content:"";position:absolute;inset:calc(7px - var(--r));border-radius:50%}
 .node canvas{position:absolute;z-index:-1;left:calc(7px - var(--r)*3);top:calc(7px - var(--r)*3);width:calc(var(--r)*6);height:calc(var(--r)*6);pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 72%,#0000);mask-image:radial-gradient(closest-side,#000 72%,#0000)}
@@ -84,7 +84,7 @@ h1{font-weight:800;font-size:clamp(40px,5.6vw,80px);line-height:1.25}
 .door b{margin-top:calc(var(--r) + 4px);font-size:27px;font-weight:600;text-shadow:0 0 10px #01030a,0 0 20px #01030a}
 .door span{font-size:14px;color:#c9d3e2;text-shadow:0 0 8px #01030a,0 0 14px #01030a,0 0 3px #01030a}
 .d-yt{left:30%;top:17%}.d-x{left:68%;top:45%}.d-note{left:38%;top:76%}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}.hero::after{background:linear-gradient(#02081a00 78%,#020a1f),linear-gradient(#02081af2 30%,#02081a59 52%,#02081a26)}.say{padding:2vh 0 0}.say p{margin-top:16px}.web{min-height:0;height:min(118vw,520px)}.web{--r:35px}.d-yt{left:28%;top:12%}.d-x{left:70%;top:40%}.d-note{left:32%;top:70%}.door b{font-size:23px}.door span{font-size:13px;white-space:normal;width:9.5em}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}.hero::after{background:linear-gradient(#00000000 78%,#000000),linear-gradient(#000000f2 30%,#00000059 52%,#00000026)}.say{padding:2vh 0 0}.say p{margin-top:16px}.web{min-height:0;height:min(118vw,520px)}.web{--r:35px}.d-yt{left:28%;top:12%}.d-x{left:70%;top:40%}.d-note{left:32%;top:70%}.door b{font-size:23px}.door span{font-size:13px;white-space:normal;width:9.5em}}
 </style>
 <header class="hero" id="top" data-w="0">
   <video class="bgv" id="v-neuron" src="neuron.mp4" poster="neuron.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
@@ -103,10 +103,10 @@ h1{font-weight:800;font-size:clamp(40px,5.6vw,80px);line-height:1.25}
 <main>
 <style>
 /* YouTube=深度:冒頭のすぐ下。上にシナプスの映像の帯(音なし、繰り返し)を置き、題字は帯の下の暗い所に置く */
-.deep{padding:0 var(--pad) clamp(56px,7vw,92px);background:#000108}
+.deep{padding:0 var(--pad) clamp(56px,7vw,92px);background:#000}
 .yv{position:relative;isolation:isolate;display:flex;align-items:flex-end;height:clamp(360px,47vw,68vh);margin:0 calc(-1*var(--pad));padding:0 var(--pad) 6px}
 .yv .bgv{object-position:50% 34%}
-.yv::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#020a1f,#020a1f00 20%,#00010800 50%,#000108e6 82%,#000108)}
+.yv::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#000,#0000 20%,#0000 50%,#000000e6 82%,#000)}
 .yh{width:100%}.yh h2,.yh p{text-shadow:0 0 14px #000108,0 0 5px #000108}
 .yh{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
 .deep h2{font-size:clamp(30px,3.6vw,48px);line-height:1.3}
@@ -124,7 +124,7 @@ h1{font-weight:800;font-size:clamp(40px,5.6vw,80px);line-height:1.25}
 .vids a:hover{border-color:var(--cy)}.vids a:hover b{text-decoration:underline}
 .vids img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px}
 .vids b{display:block}.vids small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--soft)}
-@media(max-width:820px){.yv{display:block;height:auto;padding-top:60vw}.yv .bgv{height:62vw;bottom:auto}.yv::after{height:62.5vw;bottom:auto;background:linear-gradient(#020a1f,#020a1f00 22%,#00010800 60%,#000108)}.tabs{gap:4px 8px;justify-content:space-between}.tabs button{font-size:14px;padding:0}[role=tabpanel]{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:24px}.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.panels{min-height:0}}
+@media(max-width:820px){.yv{display:block;height:auto;padding-top:60vw}.yv .bgv{height:62vw;bottom:auto}.yv::after{height:62.5vw;bottom:auto;background:linear-gradient(#000,#0000 22%,#0000 60%,#000)}.tabs{gap:4px 8px;justify-content:space-between}.tabs button{font-size:14px;padding:0}[role=tabpanel]{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:24px}.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.panels{min-height:0}}
 </style>
 <section class="deep" id="youtube" data-w="1">
   <div class="yv"><video class="bgv" id="v-synapse" src="synapse.mp4" poster="synapse.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
