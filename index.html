@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BABYLONBU5TER｜思考の回路をつなぐ</title>
-<meta name="claude:search" content="BABYLONBU5TERの個人サイト。YouTube「コア・シナプス」、X、noteへの入口になるホームページ(リンク集、プロフィールページ)。冒頭の背景は青く光るニューロンの映像で、粒が集まった青い球(AIエージェントの印)が3つ、入口になる。球は順番に解けてまた球に戻る。Xは外国映像に字幕とHUDを付ける動画の画面(四隅の枠、タイムコード、赤い大見出し、縁取りの字幕、片側に文字の雨)。画面の右端には、今いる区画を示す細い目盛りが出る。Xの画面の右には、その動画の実際の1場面(光の龍、光の蔓、レアアースの粉)が小窓で出る。noteの記事には見出し画像が付く。YouTubeはシナプスの映像の帯の下に、5つの再生リストをタブで切り替える目録が並ぶ。下へスクロールするほど暗く深くなり、noteは黒い最深部で、煙るような青白い種子と金の種子が奥行きの中に並び、たわんだ線の網で結ばれ、線の上を光が走る。底では光に抜ける。">
+<meta name="claude:search" content="BABYLONBU5TERの個人サイト。YouTube「コア・シナプス」、X、noteへの入口になるホームページ(リンク集、プロフィールページ)。冒頭の背景は青く光るニューロンの映像で、粒が集まった青い球(AIエージェントの印)が3つ、入口になる。球にカーソルを乗せると、解けてまた球に戻る。Xは外国映像に字幕とHUDを付ける動画の画面(四隅の枠、タイムコード、赤い大見出し、縁取りの字幕、片側に文字の雨)。画面の右端には、今いる区画を示す細い目盛りが出る。Xの画面の右には、その動画の実際の1場面(光の龍、光の蔓、レアアースの粉)が小窓で出る。noteの記事には見出し画像が付く。YouTubeはシナプスの映像の帯の下に、5つの再生リストをタブで切り替える目録が並ぶ。下へスクロールするほど暗く深くなり、noteは黒い最深部で、煙るような青白い種子と金の種子が奥行きの中に並び、たわんだ線の網で結ばれ、線の上を光が走る。底では光に抜ける。">
 <meta name="description" content="私たちの意識を動かす見えない仕組みを解き明かす。YouTube「コア・シナプス」、X、noteへの入口。">
 <link rel="canonical" href="https://babylonbu5ter.github.io/">
 <meta property="og:type" content="website">
@@ -72,8 +72,8 @@ h1{font-weight:800;font-size:clamp(40px,5.6vw,80px);line-height:1.25}
 .say small{display:block;margin-top:14px;font-size:13px;line-height:1.7;color:var(--soft)}
 .web{position:relative;min-height:480px;--r:44px}
 .web svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.web path{fill:none;stroke:#d6ecff;stroke-width:1.2;opacity:.6}
-.web .run{stroke:#fff;stroke-width:2;opacity:1;stroke-linecap:round;stroke-dasharray:3 97;animation:run 6s linear infinite}
+.web path{fill:none;stroke:#cfe8ff;stroke-width:2;opacity:.95;stroke-linecap:round;filter:drop-shadow(0 0 3px #7fbcff) drop-shadow(0 0 9px #3f8cffb3)}
+.web .run{stroke:#fff;stroke-width:3;opacity:1;stroke-linecap:round;stroke-dasharray:3 97;animation:run 6s linear infinite}
 @keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 .door{position:absolute;isolation:isolate;transform:translate(-50%,-7px);display:grid;justify-items:center;text-align:center;text-decoration:none;line-height:1.6;white-space:nowrap}
 .door::after{content:"";position:absolute;z-index:-1;inset:calc(var(--r) + 14px) -34px -14px;background:radial-gradient(closest-side,#000000f2 55%,#00000000)}
@@ -446,16 +446,18 @@ return{E,F,H,dot,hr}})();
 const aiHontai=AI_STD.E,aiAgent=AI_STD.F,aiHenshin=AI_STD.H;
 const aiHodoke=(t,t0,d=7.2)=>Math.min(1,Math.max(0,(t-t0)/d)),aiHodokeLoop=(t,T=8.4)=>aiHodoke(((t%T)+T)%T,T*.14,T*.86);
 
-/* 冒頭:3つの入口。印はAIエージェントの球。ふだんは球のまま、順番に1つずつ解けてまた球に戻る(30秒で一巡)。入口に触れたときも1回解ける */
+/* 冒頭:3つの入口。印はAIエージェントの球。ふだんは球のまま。入口にカーソルが触れると、その球が1回解けてまた球に戻る */
 const web=$('.web'),svg=$('svg',web),nodes=$$('.node',web),HD=7.2;
 const ag=nodes.map((n,i)=>({c:$('canvas',n),i,s:1e9,n:1e9}));let agq=Math.min(devicePixelRatio||1,2),agR=44,ag0=null;
 const agSize=()=>{agR=parseFloat(getComputedStyle(web).getPropertyValue('--r'))||44;for(const a of ag){a.c.width=a.c.height=Math.round(agR*6*agq)}};
 /* 開いた直後は、散った粒が集まって球になる(標準の「現れる」。1つ3.6秒、0.45秒ずつずらす)。そのあと順番に解けて戻る */
-const agDraw=t=>{if(ag0==null&&!still){ag0=t;ag.forEach(a=>{a.s=t+7+a.i*10;a.n=a.s+30})}
-  for(const a of ag){if(t>=a.s+HD){a.s=a.n;while(a.s<t+1.5)a.s+=30;a.n=a.s+30}
+/* マウスのある画面では、入口にカーソルが触れたときだけ解けて戻る。触れる操作の画面(スマホなど)では触れられないので、順番に自動で動かす */
+const hov=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const agDraw=t=>{if(ag0==null&&!still){ag0=t;ag.forEach(a=>{a.s=hov?1e9:t+7+a.i*10;a.n=a.s+30})}
+  for(const a of ag){if(t>=a.s+HD){if(hov)a.s=a.n=1e9;else{a.s=a.n;while(a.s<t+1.5)a.s+=30;a.n=a.s+30}}
   const f=still?1:Math.min(1,Math.max(0,(t-ag0-a.i*.45)/3.6));a.f=f;
   const g=a.c.getContext('2d');g.clearRect(0,0,a.c.width,a.c.height);aiAgent(g,agR*3*agq,agR*3*agq,agR*agq,{t:t+a.i*37,form:f,hodoke:still||f<1?0:aiHodoke(t,a.s,HD)})}};
-ag.forEach(a=>{const go=()=>{const t=performance.now()/1e3;if(a.f>=1&&t<a.s-.5){a.n=a.s;a.s=t}};const d=a.c.closest('.door');d.addEventListener('pointerenter',go);d.addEventListener('focus',go)});
+ag.forEach(a=>{const go=()=>{const t=performance.now()/1e3;if(a.f>=1&&(t<a.s-.5||t>=a.s+HD)){if(!hov)a.n=a.s;a.s=t}};const d=a.c.closest('.door');d.addEventListener('pointerenter',go);d.addEventListener('focus',go)});
 const thread=()=>{const b=web.getBoundingClientRect(),c=nodes.map(o=>{const r=o.getBoundingClientRect();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]});let s='';
   for(const[i,j]of[[0,1],[1,2]]){const dx=c[j][0]-c[i][0],dy=c[j][1]-c[i][1],l0=Math.hypot(dx,dy),x=dx/l0,y=dy/l0,e=agR+10,p=[c[i][0]+x*e,c[i][1]+y*e],q=[c[j][0]-x*e,c[j][1]-y*e],l=l0-2*e;if(l<8)continue;
         for(const k of[-.09,.11]){const d=`M${p}Q${(p[0]+q[0])/2-y*l*k} ${(p[1]+q[1])/2+x*l*k} ${q}`;s+=`<path d="${d}"/>`+(k>0?`<path class="run" pathLength="100" style="animation-delay:${-i*2}s" d="${d}"/>`:'')}}
