@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>デジミーム仮説 ― 模倣による集団化と情報による現実の従属｜BABYLONBU5TER</title>
+<meta name="description" content="デジミーム、模倣による集団化、情報による現実の従属を5つの仮説として置き、最小の数理モデルと数値実験で、それぞれが成り立つ条件を調べた試論。">
+<link rel="canonical" href="https://babylonbu5ter.github.io/papers/digimeme.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BABYLONBU5TER">
+<meta property="og:title" content="デジミーム仮説 ― 模倣による集団化と情報による現実の従属">
+<meta property="og:description" content="デジミーム、模倣による集団化、情報による現実の従属を5つの仮説として置き、最小の数理モデルと数値実験で、それぞれが成り立つ条件を調べた試論。">
+<meta property="og:url" content="https://babylonbu5ter.github.io/papers/digimeme.html">
+<meta property="og:image" content="https://babylonbu5ter.github.io/ogp.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@BABYLONBU5TER">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<style>
+/* 論考のページ。「向きが像を結ぶとき」の公開ページと同じ組み方(明朝、1段、明暗は端末の設定に従う) */
+:root{--bg:#fff;--fg:#1c1c1c;--mute:#666;--line:#ddd;--axis:#8a8a8a;--accent:#1f6fd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#e8e8e8;--mute:#999;--line:#333;--axis:#7d7d7d;--accent:#5aa9ff}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:2;font-size:16px;line-break:strict}
+main{max-width:42rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+a{color:inherit;text-underline-offset:.2em}
+.back{font:13px/1.6 "Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;letter-spacing:.08em;margin:0 0 2.5rem}
+.back a{display:inline-block;padding:.6rem 0;color:var(--mute);text-decoration:none}.back a:hover{color:var(--fg)}
+h1{font-size:1.8rem;line-height:1.5;margin:0 0 .25rem}
+.sub{font-size:1.1rem;font-weight:bold;margin:0 0 2rem}
+h2{font-size:1.2rem;margin:2.75rem 0 .75rem;padding-bottom:.25rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.02rem;margin:2rem 0 .5rem}
+p{margin:.9rem 0}
+ul,ol{padding-left:1.5rem}li{margin:.3rem 0}li>p{margin:0}
+code{font:.86em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+span.math.display{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:1.1rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:0!important;padding:.2rem 0}
+.tw{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.7}
+th,td{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.5rem .7rem .5rem 0;text-align:left;vertical-align:top}
+th{font-weight:bold;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);white-space:nowrap}
+figure{margin:1.75rem 0;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:4px}
+figcaption{font-size:.85rem;color:var(--mute);margin-top:.4rem;line-height:1.6;text-align:left}
+.dia .sc{overflow-x:auto}
+.dia svg{display:block;width:100%;min-width:620px;height:auto;font:11.5px "Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+.dia text{fill:var(--fg)}.dia .tx text,.dia .ed text{text-anchor:middle}.dia .ti{font-size:15px;font-weight:600}.dia .nm{font-size:13px;font-weight:600}.dia .ed text{fill:var(--mute)}
+.dia .ln path{fill:none;stroke:var(--axis);stroke-width:1.25}.dia marker path{fill:var(--axis)}
+.dia .bx rect{fill:none;stroke:var(--axis);stroke-width:1.25}.dia .bx rect.main{fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:2}
+.date{color:var(--mute);font-size:.9rem;margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none'},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#papers">BABYLONBU5TER</a></p>
+<h1>デジミーム仮説</h1>
+<p class="sub">模倣による集団化と情報による現実の従属</p>
+<h2>要旨</h2>
+<p>本稿は、著者の3つの考えを、5つの仮説(H1〜H5)として1つの枠に置き、それぞれが成り立つ条件を調べる。3つの考えとは、デジミーム(自己増殖する情報的遺伝子)、模倣による集団化、情報による現実の従属である。</p>
+<p>方法として、各仮説を最小の数理モデルに置き、解析と数値実験で確かめた。現実のデータへの当てはめは行っていない。</p>
+<p>主な結果は4つある。</p>
+<ol type="1">
+<li>先行稿の2変数モデルで定めていなかった自己強化 s は、多数派に合わせる模倣の強さ m と、参照する人数 k で書ける。2つのモデルは項ごとに対応する。</li>
+<li>模倣が閾値を超えると集団は固まる。閾値は、参照できる人数が多いほど低い。固まった後は、模倣が強く集団が大きいほど覆らない。</li>
+<li>型が現実を引く場では、確かめる行為が型を支える側に回り、閾値はさらに下がる。</li>
+<li>創発が表現型として選ばれるのは、同じ系統への還流と、集団の入れ替えがある場合に限られる。</li>
+</ol>
+<p>あわせて、複製子と呼べるのは、ビット単位で写されるデジミームに限られることを示した。</p>
+<p>H2、H3、H5 は条件つきで導かれた。H4 は2つの条件を足したときに成り立った。H1 は適用の範囲を限定した。型が現実を引く強さは仮定として置いており、各パラメータを現実の場で測る方法も定めていない。本稿が示すのは、仮説が成り立つ条件と、外れたら誤りと言える予測である。</p>
+<h2>1 はじめに</h2>
+<p>物語は通常、出来事の後から形成されるものと理解される。しかし、型や予測が先にあり、その後の行動を通じて現実の側が型へ近づいていく場合がある。先行稿「向きが像を結ぶとき」では、この双方向の関係を、現実の状態 x と情報モデル q の最小の力学系として記述した。そこでは、モデルが自ら強まる度合い s が臨界値を超えると、現実とモデルの間に安定した対応関係(像)が立つことを示した。ただし、s が何によって生じるのかは定めていなかった。</p>
+<p>本稿は、その空白を「模倣」で埋める。あわせて、情報がデジタルの基盤の上で人の手を離れて増えていく過程を同じ枠に置き、全体を次の5つの仮説として体系化する。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>記号</th>
+<th>仮説</th>
+<th>扱う章</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H1 複製</td>
+<td>デジタルの基盤の上では、情報は誤りの限界を超える正確さで写され、人の選択を介さずに増える方向へ移っていく。この単位をデジミームと呼ぶ</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>H2 集団化</td>
+<td>模倣は固定化を早める。固定化とは、型がそろうことで集団が立ち上がることである</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>H3 従属</td>
+<td>集団が共有する型は、現実を自分の側へ引く。型が先に立ち、経験が後からそこへ流れ込む</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>H4 創発</td>
+<td>デジミームの表現型は創発であり、創発が複製に還るとき選択が働く</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>H5 帰結</td>
+<td>模倣が速く正確になり、参照できる範囲が広がるほど、固定は早く、覆りにくくなる。その結果、個人が自分で確かめることの効き目が失われる</td>
+<td>6、7、10</td>
+</tr>
+</tbody>
+</table></div>
+<p>方法は一貫している。各仮説を最小の数理モデルに置き、仮説が成り立つための条件を導き、数値実験で確かめる。現実のデータへの当てはめは行っていない。したがって、本稿が示すのは「仮説が成り立つ条件」と「外れたら誤りと言える予測」であり、現実がこのとおりに動くことの証明ではない。</p>
+<p>結果を先に述べる。H2、H3、H5 は、条件つきでモデルから導かれた。H4 は、仮説に書かれていない2つの条件を足したときにだけ成り立った。H1 は、定義と成立条件の整理にとどまる。仮説に不利な結果も得られており、それらは各章と第11章に記す。</p>
+<h2>2 用語と定義</h2>
+<p>本稿で使う語を次のように定める。日常の語と重なるものは、ここでの定義に限って用いる。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>用語</th>
+<th>定義</th>
+<th>記号</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>型</td>
+<td>集団の成員が取りうる離散的な選択肢の1つ。信念、言い回し、ふるまいの様式などを指す。モデルでは2つの型 A と B を置く</td>
+<td>A、B</td>
+</tr>
+<tr class="even">
+<td>物語(情報モデル)</td>
+<td>集団が共有する型の偏り。型 A の割合から 1/2 を引いた値で表す。先行稿の情報モデルに対応する</td>
+<td>q</td>
+</tr>
+<tr class="odd">
+<td>現実</td>
+<td>型とは別に測れる、集団のふるまいや状態</td>
+<td>x</td>
+</tr>
+<tr class="even">
+<td>模倣</td>
+<td>他の成員の型を自分の型として採用すること。本稿では、まわりの多数派に合わせる模倣を主に扱う</td>
+<td>強さ m</td>
+</tr>
+<tr class="odd">
+<td>個人の確認</td>
+<td>模倣によらず、自分で現実を確かめて型を選ぶこと</td>
+<td>割合 1−m</td>
+</tr>
+<tr class="even">
+<td>固定化(集団化)</td>
+<td>集団の中で型がそろい、その状態が保たれること。型がそろうことで、集団が1つの単位として立ち上がる</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>そろいの度合い</td>
+<td>同じ型を持つ者が同じ集団に集まる度合い。集団間の分散を全体の分散で割った値</td>
+<td>ρ</td>
+</tr>
+<tr class="even">
+<td>像</td>
+<td>現実と物語の間に、動力学的に保たれた安定した対応が成立した状態(先行稿の定義)</td>
+<td><span class="math inline">\(q^*\)</span> ≠ 0</td>
+</tr>
+<tr class="odd">
+<td>結節点</td>
+<td>像が成立する臨界の条件</td>
+<td>s = <span class="math inline">\(s_c\)</span></td>
+</tr>
+<tr class="even">
+<td>デジミーム</td>
+<td>自己増殖する情報的遺伝子。デジタルの基盤の上で、人の選択を介さずに複製・変異・選択される情報の単位</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>創発</td>
+<td>個々の単位には無く、多数の単位が相互作用する場で立ち上がる性質</td>
+<td>E</td>
+</tr>
+<tr class="even">
+<td>表現型</td>
+<td>複製の単位が外に現す性質のうち、その単位の増え方に影響を返すもの</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>デジミームは「ある・ない」の2値ではなく、人の選択に依存して広がる状態から、人を介さずに広がる状態までの連続した軸の上に位置づける。また、第5章の結果を受けて、次の2つを区別する。</p>
+<ul>
+<li><strong>写しのデジミーム</strong>:ビット単位でそのまま複製されるもの(プログラム、モデルの重み、自己複製するプロンプトなど)。</li>
+<li><strong>言い換えのデジミーム</strong>:モデルによる再生成を通じて広がるもの(言い回し、要約、様式など)。</li>
+</ul>
+<h2>3 先行研究と本稿の位置</h2>
+<p>本稿が使う部品は、ほぼすべて既知の理論に属する。本稿の主張は部品にではなく、部品の接続にある。</p>
+<h3>3.1 既知の部品</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>本稿の部品</th>
+<th>対応する既知の理論</th>
+<th>文献</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第3の複製子としてのデジタル情報</td>
+<td>ブラックモアの teme(のちに treme)</td>
+<td>Blackmore (2010)</td>
+</tr>
+<tr class="even">
+<td>機械が文化の変異・伝達・選択を変える</td>
+<td>機械文化</td>
+<td>Brinkmann ほか (2023)</td>
+</tr>
+<tr class="odd">
+<td>写しの正確さの限界</td>
+<td>誤り閾値、準種</td>
+<td>Eigen (1971)</td>
+</tr>
+<tr class="even">
+<td>伝達は複製ではなく作り直しである</td>
+<td>文化的アトラクター</td>
+<td>Sperber (1996)</td>
+</tr>
+<tr class="odd">
+<td>多数派に合わせる模倣と相転移</td>
+<td>雑音つきの多数決モデル、独立性を入れた q 投票者モデル</td>
+<td>de Oliveira (1992)、Nyczka ほか (2012)、Castellano ほか (2009)</td>
+</tr>
+<tr class="even">
+<td>同調が集団間の違いを保つ</td>
+<td>同調伝達、文化的集団選択</td>
+<td>Henrich と Boyd (1998)、Boyd ほか (2011)</td>
+</tr>
+<tr class="odd">
+<td>利益が近い者に返るとき協力が進化する</td>
+<td>血縁選択の条件</td>
+<td>Hamilton (1964)</td>
+</tr>
+<tr class="even">
+<td>集団の大きさの認知的な上限</td>
+<td>社会脳仮説</td>
+<td>Dunbar (1992)</td>
+</tr>
+<tr class="odd">
+<td>共有された虚構による大規模な協力</td>
+<td>—</td>
+<td>Harari (2014)</td>
+</tr>
+<tr class="even">
+<td>遅い変数が速い変数を従える</td>
+<td>シナジェティクス、スレービング原理</td>
+<td>Haken と Portugali (2021)</td>
+</tr>
+<tr class="odd">
+<td>予測誤差の最小化</td>
+<td>自由エネルギー原理</td>
+<td>Friston (2010)</td>
+</tr>
+<tr class="even">
+<td>予測が対象を変える</td>
+<td>自己成就的予言、遂行性、遂行的予測</td>
+<td>Merton (1948)、MacKenzie (2006)、Perdomo ほか (2020)</td>
+</tr>
+<tr class="odd">
+<td>臨界点の手前の兆し</td>
+<td>臨界減速</td>
+<td>Scheffer ほか (2009)</td>
+</tr>
+</tbody>
+</table></div>
+<p>同調が集団間の違いを保つという主張には、移住がある場合には必ずしも成り立たないという指摘もある(Denton ほか 2020)。</p>
+<h3>3.2 ブラックモアとの違い</h3>
+<p>デジミームと teme は、遺伝子・ミームに続く3つ目の複製子という並べ方を共有する。違いは次の3点にある。</p>
+<ul>
+<li><strong>何を見るか</strong>:ブラックモアは複製子そのものと、それを写す仕組みに注目する。本稿は、相互作用から立つ創発を表現型と置き、関係の側を見る。</li>
+<li><strong>模倣の位置</strong>:ブラックモアにとって模倣は、ミームを生んだ創造の源である。本稿では、模倣は固定化を早める力である。</li>
+<li><strong>向き</strong>:ブラックモアは進化に目的や方向を置かない。本稿は、分岐で選ばれた型が覆りにくくなるという意味での向きを扱う(第10章)。</li>
+</ul>
+<h3>3.3 本稿が新しく主張する点</h3>
+<ol type="1">
+<li><strong>自己強化の同定</strong>:先行稿の2変数モデルで未定義だった自己強化 s を、多数派に合わせる模倣として同定する。両者の式は項ごとに対応する(第6章、第7章)。</li>
+<li><strong>そろいの度合いの出どころ</strong>:創発が選ばれる条件に現れる ρ を、模倣の強さから導く(第6章、第8章)。</li>
+<li><strong>デジタルの複製が閾値を動かす経路</strong>:写しの正確さと、参照できる人数 k を式に入れ、個人の確認が効かなくなる限界を示す(第6章)。</li>
+<li><strong>確認が型を支える経路</strong>:先行稿が示した「型が現実を引くほど閾値が下がる」という結果を、個人の確認という過程に読み替える。確かめる対象が型に引かれているとき、確認は型を支える側に回る(第7章)。</li>
+</ol>
+<p>これらが先行研究に無いことは、調べた範囲で確かめたにとどまる。とくに1の対応については、対称性を持つ系が臨界点の近くで共通の形をとるという一般的な事実に支えられており、形の一致そのものは驚くべきことではない。意味があるのは、係数の対応が模倣という具体的な過程から得られる点である。</p>
+<h2>4 全体の構図</h2>
+<p>5つの仮説は、1本の流れと2つの循環としてつながる。図に、各過程と、それをつなぐ量を示す。</p>
+<figure class="dia"><div class="sc"><svg viewBox="0 0 760 400" role="img" aria-label="仮説の構図。複製から模倣、集団化へ進み、集団化から創発を経て複製に還る循環と、現実と個人の確認を通って集団化に戻る循環がある"><defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><text class="ti" x="24" y="34" style="text-anchor:start">模倣が型をそろえ、そろった型が現実を引いて確認を取り込む</text><g class="ln"><path d="M380 152V192" marker-end="url(#arw)"/><path d="M380 264V304" marker-end="url(#arw)"/><path d="M286 340H212" marker-end="url(#arw)"/><path d="M118 304V116H286" marker-end="url(#arw)"/><path d="M474 354H548" marker-end="url(#arw)"/><path d="M642 304V264" marker-end="url(#arw)"/><path d="M548 228H511V326H474" marker-end="url(#arw)"/></g><g class="bx"><rect x="286" y="80" width="188" height="72" rx="8"/><rect x="286" y="192" width="188" height="72" rx="8"/><rect class="main" x="286" y="304" width="188" height="72" rx="8"/><rect x="24" y="304" width="188" height="72" rx="8"/><rect x="548" y="304" width="188" height="72" rx="8"/><rect x="548" y="192" width="188" height="72" rx="8"/></g><g class="tx"><text class="nm" x="380" y="104">複製(H1)</text><text x="380" y="124">誤りの限界より正確に写す</text><text x="380" y="140">参照できる人数 k が増える</text><text class="nm" x="380" y="216">模倣(H2)</text><text x="380" y="236">多数派に合わせる(強さ m)</text><text x="380" y="252">型を自ら強める力 s になる</text><text class="nm" x="380" y="328">集団化(H2、H5)</text><text x="380" y="348">型 q がそろい、集団が立つ</text><text x="380" y="364">強いほど早く、覆りにくい</text><text class="nm" x="118" y="328">創発(H4)</text><text x="118" y="348">同じ系統に利益が返り、</text><text x="118" y="364">集団が入れ替わると選ばれる</text><text class="nm" x="642" y="328">現実 x(H3)</text><text x="642" y="348">型に引かれる(強さ κ)</text><text x="642" y="364">外部の現実にも引き戻される</text><text class="nm" x="642" y="216">個人の確認(割合 1−m)</text><text x="642" y="236">現実を見て型を直す(速さ r)</text><text x="642" y="252">引かれた現実は型を支える</text></g><g class="ed"><text x="390" y="176" style="text-anchor:start">見える人数 k</text><text x="390" y="288" style="text-anchor:start">自己強化 s</text><text x="249" y="332">ρ</text><text x="202" y="108">複製に還る</text><text x="202" y="134">働いた構成が写される</text><text x="529" y="346">κ</text><text x="503" y="288" style="text-anchor:end">r</text><text x="652" y="288" style="text-anchor:start">現実を見る</text></g></svg></div><figcaption>仮説の構図。1本の流れと2つの循環</figcaption></figure>
+<p>流れは上から下へ進む。デジタルの基盤が写しを正確にし、参照できる人数 k を増やす(H1)。k が大きいほど、多数派に合わせる模倣は型を強く増幅し(H2)、閾値を超えると集団の型がそろう。</p>
+<p>そこから2つの循環が生じる。右の循環では、そろった型が現実を引き(H3)、その現実を見た個人の確認が、型を正すはずのところで型を支える(H5)。左の循環では、型がそろった集団の間に差が生まれ、うまく働いた集団の構成が写されることで、創発が複製に還る(H4)。</p>
+<p>右の循環は固定を強め、左の循環は固定された中身を選ぶ。模倣だけで回るのは右の循環である。左の循環が回るには、集団の入れ替えが要る(第8章)。</p>
+<h2>5 写しの条件</h2>
+<p>H1 が成り立つには、写しの正確さが、ある限界より上になければならない。ビット単位の複製はこの条件を満たすが、モデルの再生成による言い換えは満たさない。したがって H1 は、写しのデジミームに限って成り立つ。</p>
+<h3>5.1 モデル</h3>
+<p>長さ L の文字列で表される情報を考える。元の文字列は、他の文字列より σ 倍速く増える。写すたびに、1文字あたり確率 μ で誤りが入る。世代ごとに選択と写しを繰り返したとき、元の文字列が集団に残る条件は、誤り率が次の限界より小さいことである。</p>
+<p><span class="math display">\[\mu_c \approx \frac{\ln \sigma}{L} \tag{1}\]</span></p>
+<p>これは分子進化の理論で誤り閾値として知られる結果である(Eigen 1971)。</p>
+<h3>5.2 結果</h3>
+<p>式(1)を数値計算で確かめた。</p>
+<ul>
+<li>長さ200、有利さ2倍のとき、限界は1文字あたり0.35%である。</li>
+<li>誤り率が限界の0.95倍のとき、元の文字列は全体の4%まで減る。1.05倍では0になる。</li>
+<li>有利さを10倍にしても、限界は1.2%までしか上がらない。限界は有利さの対数でしか上がらず、長さには反比例する。</li>
+</ul>
+<figure><img src="fig1.png" alt="写しの誤り率に対する、元の情報が占める割合のグラフ。誤り率が限界を超えると割合は0になる" width="1012" height="669" loading="lazy" decoding="async"><figcaption>図1 写しの誤り率と、元の情報が占める割合。横軸は、式(1)の限界を1とした比である。限界を超えると、元の情報は残らない。</figcaption></figure>
+
+<h3>5.3 デジミームの2つの型</h3>
+<p>ビット単位の複製は誤り率がほぼ0であり、どれだけ長い情報でも保てる。プログラム、モデルの重み、自己複製するプロンプトがこれにあたる。人を介さない複製は、実験の環境ではすでに報告されている(Cohen ほか 2024、Pan ほか 2024、Hintze 2026)。</p>
+<p>これに対して、モデルが文章を言い換えて広げる場合は、写すたびに大きな変形が入る。式(1)に照らすと、この経路で保てるのは短い断片に限られる。長い構造は、写されるのではなく、モデルが引き寄せる形へ作り直される。これはスペルベルが文化の伝達について述べた批判(Sperber 1996)と同じ構図である。再生成を重ねると分布の裾が失われるという報告(Shumailov ほか 2024)は、その帰結と読める。モデルの言い回しが人の話し言葉に広がったという実測(Yakura ほか 2024)で確かめられた単位が、語であったこととも合う。</p>
+<p>以上から、H1 を次のように限定する。写しのデジミームは複製子と呼べる。言い換えのデジミームは複製子ではなく、モデルが引き寄せる形として扱う。</p>
+<h2>6 模倣と集団化</h2>
+<p>多数派に合わせる模倣が閾値を超えると、集団ごとに型がそろう。閾値は、参照できる人数が多いほど低い。固まった後は、模倣が強いほど覆りにくい。H2 と H5 は、この形の模倣のもとでモデルから導かれる。</p>
+<h3>6.1 モデル</h3>
+<p>大きさ n の集団を考える。各成員は、単位時間に平均1回、自分の型を更新する。更新のとき、確率 m で集団から k 人(奇数)を無作為に見て、その多数派の型を採用する。残りの確率 1−m では、自分で現実を確かめ、確率 π で型 A を選ぶ。型 A の割合を a とすると、集団が十分に大きいとき、a は次の式に従う。</p>
+<p><span class="math display">\[\frac{da}{dt} = m\,\bigl[C_k(a) - a\bigr] + (1-m)\,(\pi - a), \qquad C_k(a) = \sum_{j&gt;k/2} \binom{k}{j} a^{j}(1-a)^{k-j} \tag{2}\]</span></p>
+<p><span class="math inline">\(C_k(a)\)</span> は、k 人を見たときに型 A が多数派になる確率である。k=3 のとき、q = a − 1/2 と置くと、式(2)は次の形に厳密に書ける。</p>
+<p><span class="math display">\[\frac{dq}{dt} = \Bigl(\tfrac{3}{2}m - 1\Bigr)\,q \;-\; 2m\,q^{3} \;+\; (1-m)\Bigl(\pi - \tfrac{1}{2}\Bigr) \tag{3}\]</span></p>
+<p>この種のモデルは、意見の力学の研究で雑音つきの多数決モデルとして知られており、秩序と無秩序の間の転移を示すことも知られている(de Oliveira 1992、Nyczka ほか 2012、Castellano ほか 2009)。本稿に固有なのは、式(3)の係数を第7章の式と対応させる点である。</p>
+<h3>6.2 固まる閾値</h3>
+<p>現実がどちらの型も支持しない場合(π = 1/2)、型がそろい始める模倣の強さは次の式で与えられる。</p>
+<p><span class="math display">\[m_c = \frac{1}{C_k&#39;(1/2)}, \qquad C_k&#39;(1/2) = \frac{k}{2^{\,k-1}}\binom{k-1}{(k-1)/2} \approx \sqrt{\frac{2k}{\pi}} \tag{4}\]</span></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>見ている人数 k</th>
+<th>固まり始める模倣の強さ <span class="math inline">\(m_c\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>0.67</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>0.53</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>0.27</td>
+</tr>
+<tr class="even">
+<td>151</td>
+<td>0.10</td>
+</tr>
+</tbody>
+</table></div>
+<p>式(4)と、式(2)の数値解から求めた閾値は、3桁まで一致した。参照できる人数が多いほど、わずかな模倣で集団は固まる。</p>
+<h3>6.3 固まる速さと、そろいの度合い</h3>
+<p>閾値を超えると、型の偏りは m <span class="math inline">\(C_k&#39;(1/2)\)</span> − 1 の速さで育つ。k=3 では、定着する偏りの大きさと、そろいの度合いは次のとおりである。</p>
+<p><span class="math display">\[q^{*} = \pm\sqrt{\frac{3m-2}{4m}}, \qquad \rho = 4\,q^{*2} = \frac{3m-2}{m} \tag{5}\]</span></p>
+<ul>
+<li>偏りが 0.01 から定着値の8割に育つまでの時間は、m=0.7 で 65、m=0.8 で 19、m=1.0 で 8 であった。</li>
+<li>式(5)の ρ は、m=0.8 で 0.50、m=0.9 で 0.78 である。150人の集団を400個置いた数値実験では、0.48 と 0.77 であった。</li>
+<li>20人の集団では、閾値の下でも ρ が 0.14〜0.23 あった。小さな集団は偶然だけでもある程度そろう。</li>
+</ul>
+<figure><img src="fig2.png" alt="模倣の強さ m に対する、そろいの度合い ρ のグラフ。m が 2/3 を超えると ρ が立ち上がる" width="1033" height="669" loading="lazy" decoding="async"><figcaption>図2 模倣の強さ m と、そろいの度合い ρ(k=3)。破線は式(5)、点は数値実験である。150人の集団は式に沿う。20人の集団は、閾値の下でも偶然によってある程度そろう。</figcaption></figure>
+
+<p>模倣が強いほど固定は早い、という H2 の前半は、閾値を超えた範囲で成り立つ。閾値の下では、模倣があっても固定は起きない。</p>
+<h3>6.4 覆りにくさ</h3>
+<p>型 A で固まった後に、現実が型 B を支持するようになった場合を考える。自分で確かめた成員は、確率 1/2 + δ で正しい型 B を選ぶとする。k=3 のとき、集団が B へ覆るために要る δ の下限は次の式になる。</p>
+<p><span class="math display">\[\delta_c = \frac{2\,\bigl(\tfrac{3}{2}m-1\bigr)^{3/2}}{3\sqrt{6m}\,(1-m)} \tag{6}\]</span></p>
+<ul>
+<li><span class="math inline">\(\delta_c\)</span> は、m=0.7 で 0.01、m=0.8 で 0.14、m=0.85 で 0.28 である。数値解と4桁まで一致した。</li>
+<li>m が 8/9 を超えると <span class="math inline">\(\delta_c\)</span> は 1/2 を超える。確かめた成員が全員正しい型を選んでも、集団は覆らない。この限界を <span class="math inline">\(m^*\)</span> と書く。k=151 では <span class="math inline">\(m^*\)</span> は 0.59 まで下がる。</li>
+<li>人数が有限のときは、偶然のゆらぎで覆ることがある。その平均時間は人数とともに急に延びる。m=0.9、δ=0.1 のとき、10人で 33、50人で 930、150人で 270万であった。</li>
+</ul>
+<figure><img src="fig3.png" alt="集団の人数に対する、固まった型が自然に覆るまでの平均時間のグラフ。模倣が強いと、人数とともに急に延びる" width="1075" height="667" loading="lazy" decoding="async"><figcaption>図3 集団の人数と、固まった型が自然に覆るまでの平均時間。縦軸は対数である。確かめた成員の6割が正しい型を選ぶ場合(δ=0.1)を示す。模倣の強さが 0.9 のとき、時間は人数に対して指数的に延びる。</figcaption></figure>
+
+<p>小さな集団は自然にほどけるが、大きな集団は一度固まると自然にはほどけない。</p>
+<p>なお式(6)は、先行稿の9.1節が外部の向きについて導いた、逆向きの枝が消える条件と同じものである。先行稿の記号で λ = 1−m、g = −δ、c = 2m と置くと一致する。本稿で加わるのは、δ が 1/2 を超えられないことから生じる限界 <span class="math inline">\(m^*\)</span> と、人数が有限のときの平均時間である。</p>
+<h3>6.5 仮説との対応と留保</h3>
+<p>H2(模倣は固定化を早める)と H5(固定は早く、覆りにくくなる)は、上の結果に対応する。H5 の後半、すなわち個人の確認の効き目が失われるという部分は、m &gt; <span class="math inline">\(m^*\)</span> という条件として表現できる。</p>
+<p>留保が3つある。</p>
+<ol type="1">
+<li>結果は、模倣を「多数派に合わせる」形に置いたことで決まっている。1人を偏りなく写すだけの模倣では、式(2)は da/dt = (1−m)(π − a) となる。閾値は現れず、現実への追従が 1−m 倍に遅れるだけである。</li>
+<li>k は模倣のときに参照する人数であり、ダンバーが論じた、関係を保てる人数の上限(Dunbar 1992)と同じ量ではない。両者を結びつけるのは解釈である。</li>
+<li>デジタルの基盤や AI が k を大きくし m を高めるという H5 の前提は、本稿では確かめていない。</li>
+</ol>
+<h2>7 物語と現実の従属</h2>
+<p>集団の型が現実を引くとき、確かめる成員が見る現実は、すでに型に引かれた現実である。このとき個人の確認は、型を正す力から型を支える力に変わり、固まる閾値が下がる。H3 は、型が現実を引くという前提を置けば、この形でモデルから導かれる。</p>
+<h3>7.1 2変数モデル</h3>
+<p>先行稿のモデルを引き継ぐ。現実 x と物語 q は、次の2本の式に従う。</p>
+<p><span class="math display">\[\frac{dx}{dt} = -a\,(x - x_{\mathrm{ext}}) - \kappa\,(x - q) \tag{7}\]</span></p>
+<p><span class="math display">\[\frac{dq}{dt} = r\,(x - q) + (s - b)\,q - c\,q^{3} \tag{8}\]</span></p>
+<p><span class="math inline">\(x_{\mathrm{ext}}\)</span> は型と無関係に決まる外部の現実、a は現実がそこへ戻る速さ、κ は型が現実を引く強さである。r は型が現実に合わせて直される速さ、s は型が自ら強まる度合い、b は減衰、c は飽和を表す。<span class="math inline">\(x_{\mathrm{ext}}\)</span> = 0 のとき、像が立つ条件と、立った後の定常値は次のとおりである。</p>
+<p><span class="math display">\[s &gt; s_c = b + \frac{a\,r}{a+\kappa}, \qquad q^{*} = \pm\sqrt{\frac{s-s_c}{c}}, \qquad \frac{x^{*}}{q^{*}} = \frac{\kappa}{a+\kappa} \tag{9}\]</span></p>
+<p>式(9)は数値解と5桁まで一致した。なお、物語を定数として固定した1本の式では、現実がその値へ緩和するだけで、像の成立にあたる分岐は生じない。分岐には、物語の側の力学(式8)が要る。</p>
+<h3>7.2 模倣モデルとの対応</h3>
+<p>第6章のモデルで、自分で確かめる成員が見る対象を、現実 x とする。確かめた成員は、確率 1/2 + g x で型 A を選ぶ。g は、現実の偏りが確認の結果に表れる度合いであり、確率が0と1の間に収まる範囲で取る。k=3 のとき、式(3)は次の形になる。</p>
+<p><span class="math display">\[\frac{dq}{dt} = \Bigl(\tfrac{3}{2}m - 1\Bigr)\,q \;-\; 2m\,q^{3} \;+\; (1-m)\,g\,x \tag{10}\]</span></p>
+<p>式(8)を展開して項ごとに比べると、2つの式は次のように対応する。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>2変数モデルの量</th>
+<th>模倣モデルでの値</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>自己強化 s</td>
+<td>m <span class="math inline">\(C_k&#39;(1/2)\)</span>(k=3 では 3m/2)</td>
+<td>模倣の強さと、多数派の規則が偏りを増幅する度合いの積</td>
+</tr>
+<tr class="even">
+<td>修正 r</td>
+<td>(1−m) g</td>
+<td>個人の確認が型を現実へ寄せる速さ</td>
+</tr>
+<tr class="odd">
+<td>減衰と修正の和 b + r</td>
+<td>1</td>
+<td>更新のたびに古い型が消える速さ</td>
+</tr>
+<tr class="even">
+<td>飽和 c</td>
+<td>2m(k=3)</td>
+<td>全員が同じ型になると偏りはそれ以上育たない</td>
+</tr>
+</tbody>
+</table></div>
+<p>この対応は近似ではなく、項ごとに厳密である。先行稿で定めていなかった s は、模倣の強さ m と参照する人数 k で書ける。式(4)から、s はおよそ <span class="math inline">\(m\sqrt{2k/\pi}\)</span> であり、見ている人数が多いほど大きい。</p>
+<h3>7.3 確認が型を支える</h3>
+<p>式(9)の条件に上の対応を代入すると、固まり始める模倣の強さは次の式になる。</p>
+<p><span class="math display">\[m_c&#39; = \frac{1-G}{\tfrac{3}{2}-G}, \qquad G = \frac{g\,\kappa}{a+\kappa} \tag{11}\]</span></p>
+<p>G は、確認が「型に引かれた現実」を拾う度合いである。k が一般の場合は、3/2 を <span class="math inline">\(C_k&#39;(1/2)\)</span> に置き換える。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>型が現実を引く強さ κ(a=1、g=1)</th>
+<th>固まり始める模倣の強さ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0.67</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0.50</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>0.25</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>0.09</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>式(11)と数値解の差は 0.002 以内であった。</li>
+<li>2万人の成員を1人ずつ動かす数値実験でも、定着する偏りは式と一致した。κ=5 のとき、m=0.30 で 0.234(式は 0.236)、m=0.45 で 0.386(式は 0.385)であった。</li>
+<li>κ=0 では、m=0.60 でも型は固まらなかった(偏りは 0.008)。</li>
+</ul>
+<p>型が現実を強く引く場では、第6章の閾値 0.67 よりはるかに弱い模倣で集団が固まる。確かめる行為は、その対象が型から独立しているかぎり型を正す。対象が型に引かれているときは、確かめるほど型が裏づけられる。H5 が述べる「個人の確認の効き目が失われる」過程には、第6章の m &gt; <span class="math inline">\(m^*\)</span> に加えて、この2つ目の経路がある。</p>
+<p>閾値が κ とともに下がること自体は、先行稿がすでに示した結果である(式9)。本稿はそれを、集団の中で個人が現実を確かめるという過程に置き直し、模倣の強さで表した。</p>
+<h3>7.4 反転の条件</h3>
+<p>型が固まった後に、外部の現実 <span class="math inline">\(x_{\mathrm{ext}}\)</span> が逆の型を支持するようになったとする。集団が覆るために要る <span class="math inline">\(x_{\mathrm{ext}}\)</span> の大きさは、次の式で与えられる。</p>
+<p><span class="math display">\[x_{\mathrm{ext}}^{c} = \frac{a+\kappa}{a\,r}\cdot\frac{2\,(s-s_c)^{3/2}}{3\sqrt{3c}} \tag{12}\]</span></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>模倣の強さ m</th>
+<th>κ</th>
+<th>定着した偏り</th>
+<th>覆るのに要る <span class="math inline">\(x_{\mathrm{ext}}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.8</td>
+<td>1</td>
+<td>0.43</td>
+<td>0.50</td>
+</tr>
+<tr class="even">
+<td>0.8</td>
+<td>5</td>
+<td>0.48</td>
+<td>2.03</td>
+</tr>
+<tr class="odd">
+<td>0.9</td>
+<td>1</td>
+<td>0.47</td>
+<td>1.45</td>
+</tr>
+<tr class="even">
+<td>0.9</td>
+<td>5</td>
+<td>0.49</td>
+<td>4.91</td>
+</tr>
+</tbody>
+</table></div>
+<p>式(12)は数値解と4桁まで一致した。κ=0 のとき、δ を g <span class="math inline">\(x_{\mathrm{ext}}\)</span> と読み替えると、式(12)は第6章の式(6)に一致する。型の偏りは最大でも 0.5 である。外部の現実を同じ尺度で測るなら、表の2行目以降では、外部の現実が全面的に逆を示しても集団は覆らない。</p>
+<p>外部の現実 <span class="math inline">\(x_{\mathrm{ext}}\)</span> を入れた式(7)と、そのときの固定点の条件は、先行稿の第9章で与えられている。式(12)は、その条件から、逆向きの枝が消える限界を取り出したものである。</p>
+<figure><img src="fig4.png" alt="型が現実を引く強さ κ に対する、反転に要る外部の現実の大きさのグラフ。κ とともにほぼ直線的に大きくなる" width="1040" height="669" loading="lazy" decoding="async"><figcaption>図4 型が現実を引く強さ κ と、反転に要る外部の現実の大きさ。2変数モデルで a=1、r=1、c=1、s − \(s_c\)=0.5 とした場合を示す。破線は式(12)、点は数値解である。</figcaption></figure>
+
+<h3>7.5 どちらが先に動くか</h3>
+<p>型と現実のそれぞれに、強さ <span class="math inline">\(\sigma_q\)</span> と <span class="math inline">\(\sigma_x\)</span> のゆらぎが入るとする。定常の近くで、物語が現実に先行して観測される条件は次のとおりである。</p>
+<p><span class="math display">\[\kappa\,\sigma_q^{2} &gt; r\,\sigma_x^{2} \tag{13}\]</span></p>
+<p>無作為に選んだ2万組のパラメータで、式(13)の符号と、厳密に解いた相関の向きはすべて一致した。ゆらぎを入れた数値実験でも、像が立つ前と後の両方で同じ結果になった。</p>
+<figure><img src="fig5.png" alt="式(13)の両辺の比に対する、先行の向きのグラフ。比が1のところで向きが入れ替わる" width="1073" height="667" loading="lazy" decoding="async"><figcaption>図5 式(13)の両辺の比と、先行の向き。比が1より大きいと物語が先に動き、小さいと現実が先に動く。線は解析解、点はゆらぎを入れた数値実験である。</figcaption></figure>
+
+<p>ここから2つのことが言える。第1に、像が立つこと(式9)と、物語が先に動いて見えること(式13)は別の条件である。像が立っていても、現実の側のゆらぎが大きければ、現実が先に動いて見える。第2に、7.2節の対応から r = (1−m) g であるため、模倣が強いほど r は小さく、物語が先行しやすい。ただし第2の点は式からの帰結であり、模倣モデルにゆらぎを入れた数値実験では確かめていない。</p>
+<h3>7.6 固まる手前の兆し</h3>
+<p>閾値に近づくと、型のゆらぎは大きくなり、収まるまでの時間が延びる。κ=0.5 のとき、閾値までの距離を 1.0 から 0.01 に縮めると、型の分散は 0.05 から 5.3 へ、緩和時間は 1.4 から 122 へ増えた。これは臨界減速として一般に知られる性質であり(Scheffer ほか 2009)、本稿のモデルに固有のものではない。</p>
+<h3>7.7 仮説との対応と留保</h3>
+<p>H3(集団が共有する型は現実を引く)は、κ &gt; 0 と式(11)の条件のもとで成り立つ。留保が3つある。</p>
+<ol type="1">
+<li>型が現実を引く強さ κ は、仮定として置いた量である。型がなぜ、どれだけ現実を引くのかは導いていない。H3 の核心にあたる部分を、モデルは前提にしている。</li>
+<li>「従属」が文字どおり成り立つのは、現実が型より速く応答する場合に限られる。このとき x は (a <span class="math inline">\(x_{\mathrm{ext}}\)</span> + κ q)/(a+κ) に追従し、型が現実を従える。現実の応答が遅い場合は、逆に型が現実に従う。この区別はシナジェティクスのスレービング原理に沿うものである(Haken と Portugali 2021)。</li>
+<li>像を立たせているのは自己強化 s であり、予測誤差を小さくする働きではない。式(8)の r(x − q) は誤差を減らす向きに働くが、分岐を起こすのは s の項である。したがって本稿のモデルは、自由エネルギー原理(Friston 2010)と同じ構造を持つものではない。</li>
+</ol>
+<h2>8 創発が選ばれる条件</h2>
+<p>創発が表現型として選ばれるには、創発の利益が、それを支えた単位と同じ系統に返らなければならない。模倣は型をそろえることでその土台を作るが、どちらの型で固まるかは選ばない。良い創発が広がったのは、多数派に合わせる模倣に、集団の入れ替えが加わった場合だけであった。H4 は、仮説の文に無いこの2つの条件を足したときにだけ成り立つ。</p>
+<h3>8.1 モデル</h3>
+<p>n 個の単位からなる場を多数置く。単位には、創発に貢献する型と、貢献しない型がある。貢献する単位は費用 u を払う。場の中で貢献する単位の割合が半分を超えると創発 E が立ち上がり、その利益 B·E は場の全員に等しく配られる。利得の高い単位ほど、次の世代に多く写される。</p>
+<p>貢献しない単位は、費用を払わずに利益だけを受け取る。そのため、単位が無作為に混ざる場では、貢献する型は必ず不利になる。貢献する型が少数から広がれるのは、同じ型が同じ場に集まる度合い ρ が、おおよそ次の条件を満たすときである。</p>
+<p><span class="math display">\[\rho \gtrsim \frac{u}{B} \tag{14}\]</span></p>
+<p>これは、血縁選択の条件(Hamilton 1964)と同じ形である。ρ が血縁度にあたる。</p>
+<h3>8.2 そろいの度合いが要る</h3>
+<p>20個の単位からなる場で、費用を 0.1 として数値実験を行った。</p>
+<ul>
+<li>ρ=0 のとき、利益が費用の50倍あっても、少数の貢献する型は消えた。</li>
+<li>貢献する型が広がり始める ρ の下限は、利益と費用の比が 2、5、10、20、50 のとき、それぞれ 0.53、0.21、0.11、0.05、0.02 であった。式(14)の値をわずかに上回る。</li>
+<li>ρ=1 のときは、常に広がった。</li>
+</ul>
+<figure><img src="fig6.png" alt="創発の利益と費用の比に対する、貢献する型が広がれる ρ の下限のグラフ。下限は費用÷利益にほぼ一致する" width="1029" height="667" loading="lazy" decoding="async"><figcaption>図6 創発の利益と費用の比と、貢献する型が少数から広がれる ρ の下限。両軸とも対数である。破線は式(14)、点は数値実験である。</figcaption></figure>
+
+<p>創発がどれだけ大きな利益を生んでも、それが貢献した単位の系統に返らないかぎり、選択は働かない。</p>
+<h3>8.3 模倣はそろえるが、選ばない</h3>
+<p>ρ を外から与える代わりに、模倣から生じさせた。20個の単位からなる場を200個置き、3種類の模倣を比べた。費用は 0.1、利益と費用の比は 5、場の間の移動は世代あたり 5% である。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>模倣の形</th>
+<th>貢献する型の最終的な割合</th>
+<th>ρ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>得をしている単位をまねる</td>
+<td>0.6%</td>
+<td>0.08</td>
+</tr>
+<tr class="even">
+<td>多数派に合わせる(強さ 0.8)</td>
+<td>半数から始めて 37%、1割から始めて 2%</td>
+<td>0.97、0.77</td>
+</tr>
+<tr class="odd">
+<td>多数派に合わせる + 集団の入れ替え</td>
+<td>どちらから始めても 98%</td>
+<td>0.64</td>
+</tr>
+</tbody>
+</table></div>
+<p>集団の入れ替えとは、利得の高い場の構成が、低い場へ写されることを指す。</p>
+<ul>
+<li><strong>得をしている単位をまねるだけでは、貢献は消える。</strong> 場の中では、費用を払わない単位のほうが常に得をしているためである。利益と費用の比を 20 に上げても結果は変わらなかった。</li>
+<li><strong>多数派に合わせる模倣は ρ を高めるが、中身を選ばない。</strong> 場は、はじめに多かった型で固まる。固定は価値に中立である。半数から始めた場合でも、1万2千世代後には貢献する型は 23% まで減った。</li>
+<li><strong>集団の入れ替えが加わると、貢献する型が広がる。</strong> 型がそろっているため、場ごとの利得の差がはっきり現れ、その差が選択の対象になる。</li>
+</ul>
+<figure><img src="fig7.png" alt="多数派に合わせる模倣の強さに対する、貢献する型の割合のグラフ。集団の入れ替えがある場合にだけ全体に広がる" width="1031" height="669" loading="lazy" decoding="async"><figcaption>図7 多数派に合わせる模倣の強さと、貢献する型の最終的な割合。集団の入れ替えがある場合にだけ、貢献する型は全体に広がる。図の横軸にある c は模倣の強さを指し、式(8)の c とは別の量である。</figcaption></figure>
+
+<p>この結果は、文化的集団選択として論じられてきた構図(Henrich と Boyd 1998、Boyd ほか 2011)を、本稿のモデルで再現したものである。同調が集団間の違いを保つ条件については、異論もある(Denton ほか 2020)。</p>
+<h3>8.4 デジミームへの読み替え</h3>
+<p>写しのデジミームは、同じものが多数の場所で同時に動く。同じ系統の写しどうしが相互作用する場では、ρ は 1 に近い。この点で、デジタルの複製は式(14)を満たしやすい。</p>
+<p>ただし、ρ が高いだけでは足りない。創発の結果が、その場の構成の複製に返る経路が要る。うまく働いた構成が写されて増え、働かなかった構成が置き換えられるとき、はじめて創発は選択の対象になる。「表現型」という語は、この還流がある場合に限って使える。</p>
+<p>還流の無い例として、系統の異なる多数のプログラムが出会う場で起きる急変が挙げられる。これは創発ではあるが、関わる単位の ρ は低く、結果は特定の系統の複製に返らない。本稿の定義では、これを表現型とは呼ばない。</p>
+<h3>8.5 仮説との対応と留保</h3>
+<p>H4 は次のように限定する。デジミームの創発は、(a) 同じ系統の単位が同じ場に集まり、(b) 創発の結果がその系統の複製に返る場合に、表現型として選択される。</p>
+<p>留保が2つある。</p>
+<ol type="1">
+<li>創発を「半数を超えると立ち上がり、利益を生むもの」と置いたのは仮定である。創発の中身が何であるかは、モデルは述べていない。</li>
+<li>模倣が作るのは、選択が働くための土台(ρ)であって、選択そのものではない。8.3節の2行目が示すとおり、土台だけがある場では、費用を払う型はゆっくり失われる。</li>
+</ol>
+<h2>9 検証できる予測</h2>
+<p>各仮説から、外れたら誤りと言える予測を取り出す。いずれも、現実の場で m、k、κ、ρ にあたる量をどう測るかを決めてからでなければ検証できない。その測り方は、本稿では定めていない。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>番号</th>
+<th>予測</th>
+<th>測るもの</th>
+<th>外れたと言える結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1(H1)</td>
+<td>言い換えを通じて広がる単位は短い。長い構造は、言い換えを重ねると保たれない</td>
+<td>文章を繰り返し言い換えさせたとき、元の構造が残る長さ</td>
+<td>長い構造が、写しによらず言い換えだけで何世代も保たれる</td>
+</tr>
+<tr class="even">
+<td>P2(H2)</td>
+<td>参照できる人数が多い集団ほど、弱い同調で型がそろう</td>
+<td>参照できる人数を変えた集団で、型がそろい始める同調の強さ</td>
+<td>人数を増やしても、そろい始める強さが下がらない</td>
+</tr>
+<tr class="odd">
+<td>P3(H5)</td>
+<td>同調が強い集団では、固まった型が自然に覆るまでの時間は、人数に対して指数的に延びる</td>
+<td>大きさの異なる集団で、慣行が入れ替わるまでの時間</td>
+<td>時間が人数に比例する程度にしか延びない</td>
+</tr>
+<tr class="even">
+<td>P4(H5)</td>
+<td>同調が強い集団ほど、覆すのに要る反証は大きい。ある強さを超えると、反証だけでは覆らない</td>
+<td>反証の量と、慣行の反転の有無</td>
+<td>同調の強さと関係なく、同じ量の反証で覆る</td>
+</tr>
+<tr class="odd">
+<td>P5(H3)</td>
+<td>型と現実のどちらが先に動いて見えるかは、式(13)で決まる</td>
+<td>言説の指標と行動の指標の時系列における、先行と遅行</td>
+<td>式(13)を満たすのに現実が先行する。または、満たさないのに物語が先行する</td>
+</tr>
+<tr class="even">
+<td>P6(H3)</td>
+<td>型が固まる手前で、型の指標のゆらぎが大きくなり、収まりが遅くなる</td>
+<td>分散と自己相関の推移</td>
+<td>固定の前に、分散も自己相関も増えない</td>
+</tr>
+<tr class="odd">
+<td>P7(H3、H5)</td>
+<td>確かめる対象が型に引かれている場ほど、弱い模倣で固まる</td>
+<td>確認に使う情報源が型から独立かどうかで分けた場の、固まりやすさ</td>
+<td>情報源の独立性と、固まりやすさに関係がない</td>
+</tr>
+<tr class="even">
+<td>P8(H4)</td>
+<td>貢献する単位が広がるのは、同調と集団の入れ替えの両方がある場に限られる</td>
+<td>複数の単位を置いた場で、構成の写し方を変えた実験</td>
+<td>得をしている単位をまねるだけの場で、貢献が広がる</td>
+</tr>
+</tbody>
+</table></div>
+<p>予測の重みは同じではない。</p>
+<ul>
+<li>P2、P3、P4 は、既知の多数決モデルからも出る。当たっても、本稿に固有の支持にはならない。</li>
+<li>P6 は、分岐を持つ系に共通の性質である。これも固有の支持にはならない。</li>
+<li>本稿の接続に固有なのは、P5、P7、P8 である。とくに P7 は、模倣モデルと2変数モデルをつないだ式(11)からだけ出る。</li>
+</ul>
+<h2>10 考察</h2>
+<h3>10.1 「向き」の3つの意味</h3>
+<p>本稿のモデルの中で、「向き」という語は3つの異なる量に対応する。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>意味</th>
+<th>モデルでの対応</th>
+<th>得られた結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>結合の向き</td>
+<td>型が現実を引く強さ κ と、現実が型を直す速さ r</td>
+<td>両方向とも式にある。型が現実を従えるのは、現実の応答が速い場合である(7.7節)</td>
+</tr>
+<tr class="even">
+<td>観測される先行</td>
+<td>式(13)</td>
+<td>像が立つこととは別の条件で決まる</td>
+</tr>
+<tr class="odd">
+<td>選ばれた後の戻りにくさ</td>
+<td>反転の条件(式6、式12)と、自然に覆るまでの時間</td>
+<td>模倣が強く、集団が大きいほど戻らない</td>
+</tr>
+</tbody>
+</table></div>
+<p>3つ目について補う。分岐の時点では、どちらの型が選ばれるかは初期のわずかな偏りで決まる。モデルの中に目的は無い。しかし選ばれた後は、その型が現実を引き、個人の確認をも取り込み(7.3節)、覆りにくくなる。固まった後から振り返ると、そこへ至る過程は、型に沿って進んだように見える。「型が先に立ち、経験が後から流れ込む」という H3 の記述は、型が現実を引く過程と、この事後の見え方の2つを合わせたものとして書ける。</p>
+<p>あらかじめ定まった到達点が現在を引き寄せる、という意味での向きは、本稿のモデルからは導かれない。虚構が自らを現実にするという考え方(ハイパースティション、CCRU 2017)は、本稿の枠では、自己強化 s と結合 κ による正のフィードバックとして書ける。そこに、未来から現在への因果は含まれない。</p>
+<h3>10.2 個人の確認の効き目</h3>
+<p>H5 が述べる帰結は、モデルの中に2つの形で現れた。</p>
+<ul>
+<li><strong>模倣が限界を超える場合</strong>(m &gt; <span class="math inline">\(m^*\)</span>、6.4節):確かめた成員が全員正しい型を選んでも、集団は覆らない。</li>
+<li><strong>確かめる対象が型に引かれている場合</strong>(7.3節):確かめるほど、型が裏づけられる。</li>
+</ul>
+<p>どちらの場合も、個人は確かめているにもかかわらず、その結果が集団の型に反映されない。確認の効き目は、確かめる者の割合(1−m)と、確かめる対象が型から独立している度合い(1−G)の2つで決まる。後者は、確かめる者を増やしても改善しない。</p>
+<p>モデルが扱うのは確認の効き目であって、個人の内面ではない。効き目が失われることと、感じる力や考える力が失われることは別である。後者について、本稿は何も述べていない。</p>
+<h3>10.3 デジタルの基盤が加えるもの</h3>
+<p>モデルの中で、デジタルの複製と AI が関わる箇所は4つある。</p>
+<ol type="1">
+<li>写しの誤りがほぼ無くなる(式1)。</li>
+<li>参照できる人数 k が増える。自己強化 s はおよそ <span class="math inline">\(m\sqrt{2k/\pi}\)</span> であり、k とともに大きくなる(式4、7.2節)。</li>
+<li>同じ系統の写しが多数の場所で同時に動く。そろいの度合い ρ が 1 に近づく(式14)。</li>
+<li>確かめる対象が、型を反映した出力に置き換わる。G が大きくなる(式11)。</li>
+</ol>
+<p>4つとも、固定を早め、覆りにくくする向きに働く。ただし、現実の場でこれらの量がどれだけ動いているかは、本稿では測っていない。とくに4は解釈であり、確かめる行為がどこまで型に引かれた対象に向かっているかは、実測を要する。</p>
+<h3>10.4 設計への含意</h3>
+<p>以下は、モデルから読み取れる方向である。効果を確かめたものではない。</p>
+<ul>
+<li><strong>参照する人数を限る。</strong> 固まる閾値が上がる(式4)。</li>
+<li><strong>集団を小さく保つ。</strong> 小さな集団は、偶然のゆらぎで自然にほどける(6.4節)。</li>
+<li><strong>確かめる対象を、型から独立に保つ。</strong> G が下がり、確認が型を正す力として残る(式11)。</li>
+<li><strong>自分で確かめる割合を保つ。</strong> 1−m が大きいほど、反転に要る反証は小さい(式6)。</li>
+<li><strong>うまく働いた集団の構成が、他へ写される経路を保つ。</strong> 同調だけでは、中身は選ばれない(8.3節)。</li>
+</ul>
+<p>固定化そのものは、良くも悪くもない(8.3節)。集団が1つの単位として働くには、型がそろう必要がある。問題になるのは、そろった型が現実から切り離され、覆せなくなる場合である。ゆらぎや割り切れなさを残すという見方は、モデルの上では、有限の集団に残る偶然のゆらぎと、個人の確認の割合にあたる。これは対応づけであり、導出ではない。</p>
+<h2>11 限界</h2>
+<ol type="1">
+<li><strong>現実のデータで確かめていない。</strong> 本稿の結果はすべて、モデルの解析と数値実験による。</li>
+<li><strong>測り方を定めていない。</strong> m、k、κ、g、ρ、費用と利益を、具体的な場でどう測るかは決めていない。第9章の予測は、測り方が決まるまで検証できない。</li>
+<li><strong>模倣の形に依存する。</strong> 第6章の結果は、多数派に合わせる模倣を置いたことで決まっている。</li>
+<li><strong>構造を単純にしている。</strong> 型は2つ、集団の中は一様に混ざる、と置いた。つながりの構造、3つ以上の型、多数派に逆らう傾向は扱っていない。</li>
+<li><strong>型が現実を引く強さ κ は仮定である。</strong> H3 の核心にあたる部分を、モデルは前提にしている。</li>
+<li><strong>H1 の趨勢は確かめていない。</strong> 人を介さない複製は、実験の環境での報告にとどまる。情報が人の選択を離れる方向へ「移っていく」ことは示していない。</li>
+<li><strong>H5 の前提は確かめていない。</strong> デジタルの基盤が k と m を高めることは測っていない。</li>
+<li><strong>3変数の拡張は扱っていない。</strong> 先行稿には、自己モデルと時間の遅れを加えた拡張がある。本稿はそこまで検証していない。なお、先行稿は自己モデルを m、外部の向きを g と書いたが、本稿の m(模倣の強さ)と g(現実の偏りが確認に表れる度合い)とは別の量である。</li>
+<li><strong>意識は扱っていない。</strong> 本稿が述べるのは、型の広がりと確認の効き目であり、個人の経験の中身ではない。</li>
+</ol>
+<h2>12 結論</h2>
+<p>本稿は、デジミーム、模倣による集団化、情報による現実の従属を、5つの仮説として1つの枠に置いた。得られた結果は次のとおりである。</p>
+<ul>
+<li><strong>自己強化の出どころ。</strong> 先行稿で定めていなかった自己強化 s は、多数派に合わせる模倣の強さ m と、参照する人数 k で書ける。2つのモデルは項ごとに対応する。</li>
+<li><strong>集団化。</strong> 模倣が閾値を超えると集団は固まる。参照できる人数が多いほど、閾値は低い。固まった後は、模倣が強く集団が大きいほど覆らない。</li>
+<li><strong>従属。</strong> 型が現実を引く場では、確かめる行為が型を支える側に回り、固まる閾値はさらに下がる。</li>
+<li><strong>創発。</strong> 創発が選ばれるには、同じ系統への還流と、集団の入れ替えが要る。模倣だけでは、そろった型の中身は選ばれない。</li>
+<li><strong>複製。</strong> 複製子と呼べるのは、写しのデジミームに限られる。</li>
+</ul>
+<p>仮説ごとに言えば、H2、H3、H5 は条件つきで導かれた。H4 は2つの条件を足したときに成り立った。H1 は適用の範囲を限定した。いずれも、現実のデータによる検証を残している。</p>
+<p>次の課題は2つある。1つは、m、k、κ にあたる量の測り方を、具体的な場を1つ選んで定めることである。もう1つは、本稿に固有の予測である P5 と P7 を、公開されている時系列で試すことである。</p>
+<h2>付記</h2>
+<h3>既存の原稿との関係</h3>
+<ul>
+<li>**「<a href="https://claude.ai/artifact/RYqys2kssU6cj3noU25zZP">向きが像を結ぶとき――情報と現実の結節点</a>」(先行稿、2026年10月30日改訂)**:2変数モデル(式7〜9)、外部の現実 $x_{\mathrm{ext}}$ を入れた拡張(同稿 第9章)、像・結節点の定義を引き継いだ。次の2点は、先行稿ですでに得られている。型が現実を引くほど閾値が下がること(式9)。外からの偏りが限界を超えると逆向きの枝が消えること(同稿 9.1節)。</li>
+<li><strong>本稿で加えたもの</strong>:自己強化 s、訂正 r、飽和 c を、模倣の強さ m と参照する人数 k で書く対応(7.2節)。その対応による読み替え(式6、式11、式12)。確かめた成員が全員正しくても覆らなくなる限界 <span class="math inline">\(m^*\)</span> と、有限の集団で覆るまでの時間(6.4節)。先行の条件(式13)。創発が選ばれる条件(第8章)。</li>
+<li><strong>「デジミームという像」</strong>:デジミームの定義、人への依存から自律へ向かう連続した軸、創発を表現型と置く見方を引き継いだ。同稿が創発の例に挙げた、アルゴリズムどうしの連鎖による市場の急変は、本稿の定義では表現型にあたらないと改めた(8.4節)。</li>
+<li>模倣を固定化(集団化)の力と見る視点は、本稿ではじめて式に置いた。</li>
+</ul>
+<h3>AI の利用</h3>
+<p>モデルの定式化(第6章の模倣モデル、7.2節の対応づけ、第8章の比較実験)、数値実験の実装と実行、文献の探索と照合、文章の下書きに AI を用いた。仮説と概念は著者による。</p>
+<h2>参考文献</h2>
+<ul>
+<li>Blackmore, S. (2010) <a href="https://nationalhumanitiescenter.org/on-the-human/2010/08/temes-an-emerging-third-replicator/">Temes: An Emerging Third Replicator</a>. On the Human, National Humanities Center.</li>
+<li>Boyd, R., Richerson, P. J., Henrich, J. (2011) <a href="https://doi.org/10.1007/s00265-010-1100-3">Rapid cultural adaptation can facilitate the evolution of large-scale cooperation</a>. Behavioral Ecology and Sociobiology 65(3), 431–444.</li>
+<li>Brinkmann, L. ほか (2023) <a href="https://doi.org/10.1038/s41562-023-01742-2">Machine culture</a>. Nature Human Behaviour 7(11), 1855–1868.</li>
+<li>Castellano, C., Fortunato, S., Loreto, V. (2009) <a href="https://doi.org/10.1103/RevModPhys.81.591">Statistical physics of social dynamics</a>. Reviews of Modern Physics 81(2), 591–646.</li>
+<li>CCRU (2017) <a href="https://www.penguinrandomhouse.com/books/663432/writings-1997-2003-by-ccru/9780995455061/">Writings 1997–2003</a>. Urbanomic.(初版は Time Spiral Press、2015年)</li>
+<li>Cohen, S., Bitton, R., Nassi, B. (2024) <a href="https://arxiv.org/abs/2403.02817">Here Comes The AI Worm: Unleashing Zero-click Worms that Target GenAI-Powered Applications</a>. arXiv:2403.02817.</li>
+<li>de Oliveira, M. J. (1992) <a href="https://doi.org/10.1007/BF01060069">Isotropic majority-vote model on a square lattice</a>. Journal of Statistical Physics 66(1–2), 273–281.</li>
+<li>Denton, K. K., Ram, Y., Liberman, U., Feldman, M. W. (2020) <a href="https://doi.org/10.1073/pnas.2004102117">Cultural evolution of conformity and anticonformity</a>. Proceedings of the National Academy of Sciences 117(24), 13603–13614.</li>
+<li>Dunbar, R. I. M. (1992) <a href="https://doi.org/10.1016/0047-2484%2892%2990081-J">Neocortex size as a constraint on group size in primates</a>. Journal of Human Evolution 22(6), 469–493.</li>
+<li>Eigen, M. (1971) <a href="https://doi.org/10.1007/BF00623322">Selforganization of matter and the evolution of biological macromolecules</a>. Naturwissenschaften 58(10), 465–523.</li>
+<li>Friston, K. (2010) <a href="https://doi.org/10.1038/nrn2787">The free-energy principle: a unified brain theory?</a> Nature Reviews Neuroscience 11(2), 127–138.</li>
+<li>Haken, H., Portugali, J. (2021) <a href="https://doi.org/10.3390/e23060707">Information and Self-Organization II: Steady State and Phase Transition</a>. Entropy 23(6), 707.</li>
+<li>Hamilton, W. D. (1964) The genetical evolution of social behaviour. <a href="https://doi.org/10.1016/0022-5193%2864%2990038-4">I</a>、<a href="https://doi.org/10.1016/0022-5193%2864%2990039-6">II</a>. Journal of Theoretical Biology 7(1), 1–16、17–52.</li>
+<li>Harari, Y. N. (2014) Sapiens: A Brief History of Humankind.</li>
+<li>Henrich, J., Boyd, R. (1998) <a href="https://doi.org/10.1016/S1090-5138%2898%2900018-X">The Evolution of Conformist Transmission and the Emergence of Between-Group Differences</a>. Evolution and Human Behavior 19(4), 215–241.</li>
+<li>Hintze, A. (2026) <a href="https://arxiv.org/abs/2611.25839">Self-Replicating Language Models</a>. arXiv:2611.25839.</li>
+<li>MacKenzie, D. (2006) <a href="https://doi.org/10.7551/mitpress/9780262134606.001.0001">An Engine, Not a Camera: How Financial Models Shape Markets</a>. MIT Press.</li>
+<li>Merton, R. K. (1948) <a href="https://doi.org/10.2307/4609267">The Self-Fulfilling Prophecy</a>. The Antioch Review 8(2), 193–210.</li>
+<li>Nyczka, P., Sznajd-Weron, K., Cisło, J. (2012) <a href="https://doi.org/10.1103/PhysRevE.86.011105">Phase transitions in the q-voter model with two types of stochastic driving</a>. Physical Review E 86, 011105.</li>
+<li>Pan, X., Dai, J., Fan, Y., Yang, M. (2024) <a href="https://arxiv.org/abs/2412.12140">Frontier AI systems have surpassed the self-replicating red line</a>. arXiv:2412.12140.</li>
+<li>Perdomo, J. C., Zrnic, T., Mendler-Dünner, C., Hardt, M. (2020) <a href="https://arxiv.org/abs/2002.06673">Performative Prediction</a>. ICML 2020. arXiv:2002.06673.</li>
+<li>Scheffer, M. ほか (2009) <a href="https://doi.org/10.1038/nature08227">Early-warning signals for critical transitions</a>. Nature 461, 53–59.</li>
+<li>Shumailov, I. ほか (2024) <a href="https://doi.org/10.1038/s41586-024-07566-y">AI models collapse when trained on recursively generated data</a>. Nature 631, 755–759.(2025年に訂正が出ている)</li>
+<li>Sperber, D. (1996) Explaining Culture: A Naturalistic Approach. Blackwell.</li>
+<li>Yakura, H. ほか (2024) <a href="https://arxiv.org/abs/2409.01754">Empirical evidence of Large Language Model’s influence on human spoken communication</a>. arXiv:2409.01754.</li>
+</ul>
+<p>照合の範囲を記す。DOI のある文献は Crossref の記録と、arXiv の5件は arXiv の記録と、題名・筆頭著者・年を照らし合わせた(2026年12月26日)。Crossref に撤回の記録があるものは無かった。MacKenzie (2006) は題名と著者の一致だけを確かめた。Blackmore (2010) は論考のページを取得して要点を確かめた。Sperber (1996)、Harari (2014)、CCRU (2017) は書籍であり、書評や出版社のページで書名・著者・年を確かめるにとどまる。</p>
+<p>いずれの文献も、本文を通読したうえで引いたものではない。各文献の主張は、要旨と、検索で得た抜粋にもとづいて記した。引用する前に原典を確かめる必要がある。</p>
+<h2>付録 数値実験の設定と再現の方法</h2>
+<p>数値実験のコードは、ファイル <code>riron_kensho_code.zip</code> にまとめてある(このページには置いていない)。Python 3(numpy、scipy、matplotlib)と C で書かれており、乱数の種は固定している。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>章</th>
+<th>実験</th>
+<th>ファイル</th>
+<th>主な設定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>誤りの限界</td>
+<td>digimeme.py</td>
+<td>長さ 50 と 200、有利さ 2 倍と 10 倍</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>模倣の式、閾値、反転、覆るまでの平均時間</td>
+<td>mohou/meanfield.py</td>
+<td>k = 3、5、21、151。平均時間は10〜150人について厳密に計算</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>個体のモデルでのそろいの度合い</td>
+<td>mohou/abm.c、mohou/run_abm.py</td>
+<td>400集団、20人と150人、k = 3</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>2変数モデルの定常値、先行の条件、反転、固まる手前の兆し</td>
+<td>slaving.py、slaving2.py、leadlag_check.py</td>
+<td>a = 1、b = 0.15、r = 1、c = 1。先行の条件は無作為な2万組で照合</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>模倣モデルと2変数モデルの結合</td>
+<td>ketsugo/unified.py</td>
+<td>a = 1、g = 0.5 と 1、κ = 0〜20。個体のモデルは2万人、3回の平均</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>そろいの度合いと創発の選択</td>
+<td>digimeme.py</td>
+<td>場の大きさ 20、費用 0.1。創発は、貢献する単位が半数を超えると立ち上がる</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>3種類の模倣の比較</td>
+<td>mohou/abm.c、mohou/run_abm.py</td>
+<td>200集団、各20。移動 5%、突然変異 0.5%、集団の入れ替え 1%(いずれも世代あたり)</td>
+</tr>
+</tbody>
+</table></div>
+<p>設定を変えると数値は動く。とくに第8章の下限(式14に近い値)は、場の大きさと、創発の立ち上がり方に依存する。式(13)は、ゆらぎが時間的に無相関な場合の結果である。</p>
+
+<p class="date">作成日：2026年12月26日</p>
+</main>
+</body>
+</html>
