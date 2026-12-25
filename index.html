@@ -630,7 +630,7 @@ const VQ='attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4
 const TONE=pq('void main(){vec3 x=texture2D(m,u).rgb*3.1;float l=max(x.r,max(x.g,x.b));x+=vec3(.5,.35,.1)*max(l-1.1,0.)*.5;x=1.-exp(-x);gl_FragColor=vec4(pow(x,vec3(.86)),1.);}'),
  DOWN=pq('uniform vec2 d;void main(){gl_FragColor=.25*(texture2D(m,u+d)+texture2D(m,u-d)+texture2D(m,u+vec2(d.x,-d.y))+texture2D(m,u-vec2(d.x,-d.y)));}'),
  BLUR=pq('uniform vec2 d;uniform float sg;void main(){vec3 s=vec3(0.);float w=0.;for(int i=-8;i<=8;i++){float f=float(i),g=exp(-f*f/(2.*sg*sg));s+=texture2D(m,u+d*f).rgb*g;w+=g;}gl_FragColor=vec4(s/w,1.);}'),
- LAST=pq(`uniform sampler2D s,l;uniform vec2 res;uniform vec4 z[3];uniform float zf,amb;void main(){vec3 x=texture2D(m,u).rgb+.4*texture2D(s,u).rgb+.22*texture2D(l,u).rgb;float lm=dot(x,vec3(.25,.45,.3));x=mix(vec3(lm)*vec3(.86,.97,1.14),x,.5)*smoothstep(.045,.24,lm)*1.3;
+ LAST=pq(`uniform sampler2D s,l;uniform vec2 res;uniform vec4 z[3];uniform float zf,amb;void main(){vec3 x=texture2D(m,u).rgb+.4*texture2D(s,u).rgb+.22*texture2D(l,u).rgb;float lm=dot(x,vec3(.25,.45,.3));x=vec3(lm)*smoothstep(.045,.24,lm)*1.3;
  vec2 q=gl_FragCoord.xy;float md=1e9;for(int i=0;i<3;i++){vec2 e=max(max(z[i].xy-q,q-z[i].zw),0.);md=min(md,length(e));}x*=.16+.84*min(1.,md/zf);
  float r=length((q-vec2(.5*res.x,.6*res.y))/res.y)*1080./1150.;vec3 g=r<.6?mix(vec3(8.,26.,74.)*.45,vec3(5.,16.,50.)*.35,r/.6):mix(vec3(5.,16.,50.)*.35,vec3(0.),min(1.,(r-.6)/.4));
  gl_FragColor=vec4(vec3(1.,3.,10.)/255.*amb+g/255.*amb+x,1.);}`);
