@@ -88,7 +88,7 @@ h1{font-weight:800;font-size:clamp(40px,5.6vw,80px);line-height:1.25}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}.hero::after{background:linear-gradient(#00000000 78%,#000000),linear-gradient(#000000f2 30%,#00000059 52%,#00000026)}.say{padding:2vh 0 0}.say p{margin-top:16px}.web{min-height:0;height:min(118vw,520px)}.web{--r:35px}.d-yt{left:28%;top:12%}.d-x{left:70%;top:40%}.d-note{left:32%;top:70%}.door b{font-size:23px}.door span{font-size:13px;white-space:normal;width:9.5em}}
 </style>
 <header class="hero" id="top" data-w="0">
-  <video class="bgv" id="v-neuron" src="neuron.mp4" poster="neuron.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <video class="bgv" id="v-neuron" poster="neuron.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"><source src="neuron_m.mp4" type="video/mp4" media="(max-width:820px)"><source src="neuron.mp4" type="video/mp4"></video>
   <div class="name">BABYLONBU5TER</div>
   <div class="say">
     <h1>思考の回路を<br>つなぐ</h1>
@@ -128,7 +128,7 @@ h1{font-weight:800;font-size:clamp(40px,5.6vw,80px);line-height:1.25}
 @media(max-width:820px){.yv{display:block;height:auto;padding-top:60vw}.yv .bgv{height:62vw;bottom:auto}.yv::after{height:62.5vw;bottom:auto;background:linear-gradient(#000,#0000 22%,#0000 60%,#000)}.tabs{gap:4px 8px;justify-content:space-between}.tabs button{font-size:14px;padding:0}[role=tabpanel]{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:24px}.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.panels{min-height:0}}
 </style>
 <section class="deep" id="youtube" data-w="1">
-  <div class="yv"><video class="bgv" id="v-synapse" src="synapse.mp4" poster="synapse.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+  <div class="yv"><video class="bgv" id="v-synapse" poster="synapse.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"><source src="synapse_m.mp4" type="video/mp4" media="(max-width:820px)"><source src="synapse.mp4" type="video/mp4"></video>
   <div class="yh"><div><h2>YouTube</h2><p>YouTubeチャンネル「コア・シナプス」。私たちの意識を動かす見えない仕組みを5つの回路で解き明かす。</p></div><a class="go" href="https://www.youtube.com/@BABYLONBU5TER_CS">YouTubeでチャンネルを開く</a></div></div>
   <div class="tabs" role="tablist" aria-label="5つの回路">
     <button type="button" role="tab" id="t-mind" aria-controls="p-mind" aria-selected="true">心と思考</button>
@@ -330,6 +330,8 @@ footer nav{display:flex;gap:24px}footer a{display:grid;place-items:center;min-he
 <script>
 {
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],PI=Math.PI,TAU=PI*2;
+/* 描く細かさ。高精細の画面ではその画面のとおり、ふつうの画面でも2倍で描いて縮める */
+const DPR=()=>Math.max(2,Math.min(devicePixelRatio||1,3));
 let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647,G=()=>(R()+R()+R()+R()-2)*.86;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<820;
 const tabset=(tabs,on)=>tabs.forEach((t,i)=>{t.addEventListener('click',()=>go(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go((i+d+tabs.length)%tabs.length,1)}});
@@ -337,12 +339,15 @@ const tabset=(tabs,on)=>tabs.forEach((t,i)=>{t.addEventListener('click',()=>go(i
 
 /* YouTube:5つの回路の切り替え。サムネは読み込めたときだけ出す(読み込めない場所では文字だけの目録になる) */
 {const panels=$$('.panels [role=tabpanel]');tabset($$('.tabs [role=tab]'),k=>panels.forEach((p,j)=>p.hidden=j!==k));
-  for(const a of $$('.vids a')){const im=new Image();im.alt='';im.decoding='async';im.onload=()=>{a.prepend(im);$('#youtube').classList.add('thumbs')};im.src='https://i.ytimg.com/vi/'+a.href.split('v=')[1]+'/mqdefault.jpg'}}
+  for(const a of $$('.vids a')){const im=new Image(),q=['maxresdefault','sddefault','mqdefault'];im.alt='';im.decoding='async';
+    /* 大きい絵(1280×720)から順に試す。無い大きさのときは、幅120の灰色の絵が返ってくるので次へ */
+    const next=()=>{if(q.length)im.src='https://i.ytimg.com/vi/'+a.href.split('v=')[1]+'/'+q.shift()+'.jpg'};
+    im.onerror=next;im.onload=()=>{if(im.naturalWidth<=120&&q.length)return next();a.prepend(im);$('#youtube').classList.add('thumbs')};next()}}
 
 /* X:文字の雨(青白と赤。緑は使わない)。奥・中・手前の3層で、先頭は白、尾は消えていく */
 const GL='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789ABCDEF:=+<>'.split('');
 {const c=$('#rain'),x=c.getContext('2d'),sec=$('#screen');let w=0,h=0,cols=[],on=0,last=0,id=0;
-  const init=()=>{const d=Math.min(devicePixelRatio||1,3);w=sec.clientWidth;h=sec.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);x.textAlign='center';x.textBaseline='top';cols=[];
+  const init=()=>{const d=DPR();w=sec.clientWidth;h=sec.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);x.textAlign='center';x.textBaseline='top';cols=[];
     for(const[s,a,v,f]of[[12,.32,22,.4],[16,.58,16,.26],[24,.95,11,.1]])for(let i=Math.floor(w/s*f);i--;)cols.push({s,a,v:v*(.7+Math.random()*.6),x:Math.floor(Math.random()*w/s)*s+s/2,y:Math.floor(-Math.random()*h/s*1.6),t:0,g:'',c:Math.random()<.06?'#ff3147':'#5ad2ff'})};
   const step=dt=>{x.globalCompositeOperation='destination-out';x.globalAlpha=1-Math.exp(-dt*1.5);x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';let fs=0;
     for(const k of cols){k.t+=dt*k.v;if(k.t<1)continue;if(fs!==k.s){fs=k.s;x.font=`700 ${fs}px "Zen Kaku Gothic New",sans-serif`}x.globalAlpha=k.a;
@@ -388,9 +393,9 @@ const GL='アイウエオカキクケコサシスセソタチツテトナニヌ�
   const cl=v=>v<0?0:v>1?1:v,ss=(t,a,b)=>{const v=cl((t-a)/(b-a));return v*v*(3-2*v)};
   const N=(()=>{const r=rng(31),P=[];for(let k=0;k<13;k++){const dd=1+k*.62,n=7+k*6;for(let i=0;i<n;i++)P.push([((i+.5+(r()-.5)*.8)/n*2-1)*(1250-k*18),(r()*2-1)*(420-k*10),dd,r()*6.28,r(),k])}
     const E=[];P.forEach((a,i)=>{P.map((b,j)=>[Math.hypot(a[0]-b[0],a[1]-b[1])+Math.abs(a[2]-b[2])*120,j]).filter(q=>q[1]>i).sort((u,v)=>u[0]-v[0]).slice(0,2).forEach(([,j])=>E.push([i,j,r()]))});return{P,E,O:P.map((p,i)=>i).sort((a,b)=>P[b][2]-P[a][2])}})();
-  const glow=(col,a)=>{const o=document.createElement('canvas');o.width=o.height=128;const g=o.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,`rgba(${col},${a})`);q.addColorStop(.3,`rgba(${col},${a*.35})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(0,0,128,128);return o};
+  const glow=(col,a)=>{const o=document.createElement('canvas');o.width=o.height=256;const g=o.getContext('2d'),q=g.createRadialGradient(128,128,0,128,128,128);q.addColorStop(0,`rgba(${col},${a})`);q.addColorStop(.3,`rgba(${col},${a*.35})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(0,0,256,256);return o};
   const GB=glow('120,190,255',.4),GG=glow('255,216,140',.4),SPRB=glow('205,235,255',1),IM={};let w=0,h=0,d=1,Z=[],Q=[],on=0,id=0,last=0,T=0,tin=still?999:-1;
-  const init=()=>{w=sec.clientWidth;h=sec.clientHeight;d=Math.min(devicePixelRatio||1,3);while(w*h*d*d>1.1e7&&d>1)d-=.25;c.width=w*d;c.height=h*d;const b=sec.getBoundingClientRect();
+  const init=()=>{w=sec.clientWidth;h=sec.clientHeight;d=DPR();while(w*h*d*d>1.4e7&&d>1)d-=.25;c.width=w*d;c.height=h*d;const b=sec.getBoundingClientRect();
     Z=[$('.nh>h2'),$('.nh>.lead'),$('.nh>.go'),$('.notes')].map(e=>{const q=e.getBoundingClientRect();return[q.left-b.left,q.top-b.top,q.right-b.left,q.bottom-b.top]})};
   const near=(px,py)=>{let m=1e9;for(const[a,b,e,f]of Z){const dx=Math.max(a-px,0,px-e),dy=Math.max(b-py,0,py-f);m=Math.min(m,Math.hypot(dx,dy))}return .2+.8*Math.min(1,m/56)};
   const step=dt=>{T+=dt;if(tin>=0&&tin<900)tin+=dt;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);if(!IM.b||tin<0)return;x.globalCompositeOperation='lighter';
@@ -402,16 +407,16 @@ const GL='アイウエオカキクケコサシスセソタチツテトナニヌ�
       if(u>=1)x.quadraticCurveTo(mx,my,b[0],b[1]);else for(let s=.1;s<=u+1e-6;s+=.1)x.lineTo((1-s)**2*a[0]+2*s*(1-s)*mx+s*s*b[0],(1-s)**2*a[1]+2*s*(1-s)*my+s*s*b[1]);x.stroke();
       if(u>=1){const hh=(t*.22+r)%1,px=(1-hh)**2*a[0]+2*hh*(1-hh)*mx+hh*hh*b[0],py=(1-hh)**2*a[1]+2*hh*(1-hh)*my+hh*hh*b[1],R=(8/dd+1.6)*ks;x.globalAlpha=.85/Math.sqrt(dd)*Math.sin(hh*3.14)*Math.min(a[3],b[3]);x.drawImage(SPRB,px-R,py-R,2*R,2*R);x.globalAlpha=1}}
     for(const i of N.O){const p=N.P[i],q=Q[i];if(q[3]<=0||q[0]<-250||q[0]>w+250)continue;const s=.34*q[2]/p[2]*ks,gd=p[4]<.08,m=gd?IM.g:IM.b,R=170*s+3,c0=Math.cos(p[3]+.1*Math.sin(t*.3+p[3])),s0=Math.sin(p[3]+.1*Math.sin(t*.3+p[3]));
-      x.globalAlpha=q[3]*cl(1.25/p[2]+.14);x.setTransform(d,0,0,d,0,0);x.drawImage(gd?GG:GB,q[0]-R,q[1]-R,2*R,2*R);x.setTransform(d*c0*s,d*s0*s,-d*s0*s,d*c0*s,d*q[0],d*q[1]);x.drawImage(m,-m.width/2,-m.height/2)}
+      x.globalAlpha=q[3]*cl(1.25/p[2]+.14);x.setTransform(d,0,0,d,0,0);x.drawImage(gd?GG:GB,q[0]-R,q[1]-R,2*R,2*R);x.setTransform(d*c0*s,d*s0*s,-d*s0*s,d*c0*s,d*q[0],d*q[1]);const f=d*s*428;let e=m[0];for(const k of m)if(k.width>=f)e=k;x.drawImage(e,-214,-112,428,224)}
     x.setTransform(d,0,0,d,0,0);x.globalAlpha=1};
   const loop=t=>{if(!on)return;step(Math.min(.05,(t-last)/1000));last=t;id=requestAnimationFrame(loop)};
-  const img=(k,u)=>new Promise(r=>{const i=new Image();i.onload=()=>{IM[k]=i;r()};i.onerror=r;i.src=u});
-  Promise.all([img('b','seed_sp.png'),img('g','seed_g.png'),document.fonts.ready]).then(()=>{init();step(0);const rr=new ResizeObserver(()=>{if(sec.clientWidth!==w||sec.clientHeight!==h){init();step(0)}});rr.observe(sec);
+  const img=(k,u)=>new Promise(r=>{const i=new Image();i.onload=()=>{/* 大・中・小…と半分ずつ縮めた絵を用意し、描く大きさに近いものを使う(遠い種子がちらつかない) */const A=[i];for(let p=i;p.width>60;){const o=document.createElement('canvas');o.width=p.width>>1;o.height=p.height>>1;const g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(p,0,0,o.width,o.height);A.push(p=o)}IM[k]=A;r()};i.onerror=r;i.src=u});
+  Promise.all([img('b','seed_sp.webp'),img('g','seed_g.webp'),document.fonts.ready]).then(()=>{init();step(0);const rr=new ResizeObserver(()=>{if(sec.clientWidth!==w||sec.clientHeight!==h){init();step(0)}});rr.observe(sec);
     const iv=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&tin<0)tin=0;on=v&&!still;cancelAnimationFrame(id);if(on){last=performance.now();id=requestAnimationFrame(loop)}else if(v)step(0)},{threshold:.12});iv.observe(sec)})}
 
 /* 背景の映像:見えている間だけ再生する。動きを減らす設定のときは再生せず、止めた1コマを見せる */
 const vok=[1,0,1];
-[['#v-neuron',0],['#v-synapse',1]].forEach(([q,m])=>{const v=$(q);vok[m]=1;v.addEventListener('error',()=>vok[m]=0);if(still){v.removeAttribute('autoplay');v.pause();return}
+[['#v-neuron',0],['#v-synapse',1]].forEach(([q,m])=>{const v=$(q);vok[m]=1;v.addEventListener('error',()=>vok[m]=0,true);v.addEventListener('loadeddata',()=>vok[m]=1);if(still){v.removeAttribute('autoplay');v.pause();return}
   const iv=new IntersectionObserver(e=>{if(e[0].isIntersecting)v.play().catch(()=>{});else v.pause()});iv.observe(v)});
 
 /* AIの球の標準(動画で使っている描画をそのまま持ってきた。aiAgent=エージェント「群れ」。hodoke 0→1 で解けてまた球に戻る) */
@@ -467,7 +472,7 @@ const aiHodoke=(t,t0,d=7.2)=>Math.min(1,Math.max(0,(t-t0)/d)),aiHodokeLoop=(t,T=
 
 /* 冒頭:3つの入口。印はAIエージェントの球。ふだんは球のまま。入口にカーソルが触れると、その球が1回解けてまた球に戻る */
 const web=$('.web'),svg=$('svg',web),nodes=$$('.node',web),HD=7.2;
-const ag=nodes.map((n,i)=>({c:$('canvas',n),i,s:1e9,n:1e9}));let agq=Math.min(devicePixelRatio||1,2),agR=44,ag0=null;
+const ag=nodes.map((n,i)=>({c:$('canvas',n),i,s:1e9,n:1e9}));let agq=DPR(),agR=44,ag0=null;
 const agSize=()=>{agR=parseFloat(getComputedStyle(web).getPropertyValue('--r'))||44;for(const a of ag){a.c.width=a.c.height=Math.round(agR*6*agq)}};
 /* 開いた直後は、散った粒が集まって球になる(標準の「現れる」。1つ3.6秒、0.45秒ずつずらす)。そのあと順番に解けて戻る */
 /* マウスのある画面では、入口にカーソルが触れたときだけ解けて戻る。触れる操作の画面(スマホなど)では触れられないので、順番に自動で動かす */
@@ -485,7 +490,7 @@ const ro=new ResizeObserver(()=>{agSize();thread();if(still)agDraw(0)});ro.obser
 if(!still){let on=false,vis=true,last=0,cost=0,nf=0;
   const loop=now=>{if(!vis){on=false;return}requestAnimationFrame(loop);if(now-last<30)return;last=now;const t0=performance.now();agDraw(now/1e3);
     /* 重い端末では、球の解像度を下げて粒を減らす */
-    if(agq>1&&++nf>12){cost+=performance.now()-t0;if(nf==52){if(cost/40>9){agq=1;agSize()}}}};
+    if(agq>1&&nf<99&&++nf>12){cost+=performance.now()-t0;if(nf==52){if(cost/40>10){agq=Math.max(1,agq-1);agSize()}nf=cost/40>10?0:99;cost=0}}};
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!on){on=true;requestAnimationFrame(loop)}}).observe(web)}
 
 /* 網:銀河の大規模構造のように、空洞を囲んで節と糸が集まる。太い節には神経細胞のような枝を付ける */
@@ -504,13 +509,13 @@ node.forEach((n,i)=>{
   const near=node.map((m,j)=>{let dz=m[2]-n[2];dz-=D*Math.round(dz/D);return[Math.hypot(m[0]-n[0],m[1]-n[1],dz),j,dz]}).filter(e=>e[1]!==i&&e[0]<4.4).sort((a,b)=>a[0]-b[0]).slice(0,2+(n[3]>.2)+(n[3]>.5));
   for(const[l,j,dz]of near){const id=i<j?i+'_'+j:j+'_'+i;if(used.has(id))continue;used.add(id);
     const m=node[j],e=[m[0],m[1],n[2]+dz],c=[0,1,2].map(k=>(n[k]+e[k])/2+G()*l*.2),f=R(),at=(t,o,w)=>[0,1,2].map(k=>(1-t)**2*n[k]+2*t*(1-t)*c[k]+t*t*e[k]+o[k]*w*Math.sin(PI*t));
-    const cnt=Math.round(l*(small?44:120));for(let q=0;q<cnt;q++){const t=R(),w=.015+.09*Math.abs(2*t-1)**4,p=at(t,[0,0,0],0);pt(p[0]+G()*w,p[1]+G()*w,p[2]+G()*w,n[2],t,f,.26+R()*.46)}
-    for(let h=0;h<5;h++){const o=[G(),G(),G()];let a=at(0,o,.14);for(let q=1;q<=28;q++){const b=at(q/28,o,.14);seg(a,b,n[2],(q-1)/28,q/28,f,.2,.2);a=b}}}
-  const M=n[3];for(let q=0;q<30+M*(small?150:380);q++){const r=(.03+.34*M)*R()**1.6,u=R()*TAU,w=Math.acos(2*R()-1);pt(n[0]+r*Math.sin(w)*Math.cos(u),n[1]+r*Math.cos(w),n[2]+r*Math.sin(w)*Math.sin(u),n[2],-1,R(),.26+R()*.5)}
+    const cnt=Math.round(l*(small?70:230));for(let q=0;q<cnt;q++){const t=R(),w=.015+.09*Math.abs(2*t-1)**4,p=at(t,[0,0,0],0);pt(p[0]+G()*w,p[1]+G()*w,p[2]+G()*w,n[2],t,f,.26+R()*.46)}
+    const HN=small?5:7,SN=small?26:36;for(let h=0;h<HN;h++){const o=[G(),G(),G()];let a=at(0,o,.14);for(let q=1;q<=SN;q++){const b=at(q/SN,o,.14);seg(a,b,n[2],(q-1)/SN,q/SN,f,.2,.2);a=b}}}
+  const M=n[3];for(let q=0;q<30+M*(small?200:640);q++){const r=(.03+.34*M)*R()**1.6,u=R()*TAU,w=Math.acos(2*R()-1);pt(n[0]+r*Math.sin(w)*Math.cos(u),n[1]+r*Math.cos(w),n[2]+r*Math.sin(w)*Math.sin(u),n[2],-1,R(),.26+R()*.5)}
   pt(n[0],n[1],n[2],n[2],-1,R(),2.6+M*8);
   if(M>.12)for(let b=0;b<5+M*6;b++){const grow=(p,d,len,s)=>{for(let q=0;q<9;q++){d=d.map(v=>v+G()*.35);const l=Math.hypot(...d),e=p.map((v,k)=>v+d[k]/l*len/9);seg(p,e,n[2],9,9,0,s*(1-q/9.5),s*(1-(q+1)/9.5));p=e;if(q===3&&len>.4)grow(p,d.map(v=>v+G()*1.4),len*.6,s*.6)}};grow(n.slice(0,3),[G(),G(),G()],.5+M*1.1,.55)}
 });
-for(let i=0;i<(small?2400:7000);i++){const z=R()*D;pt((R()-.5)*44,(R()-.5)*30,z,z,9,R(),.16+R()*.3)}
+for(let i=0;i<(small?3600:13000);i++){const z=R()*D;pt((R()-.5)*44,(R()-.5)*30,z,z,9,R(),.16+R()*.3)}
 const fog=[];node.filter(n=>n[3]>.3).slice(0,small?14:22).forEach((n,i)=>fog.push(n[0],n[1],n[2],n[2],9,R(),i%3?230:130));
 const NP=P.length/7,NL=L.length/7,NF=fog.length/7,bP=buf(P),bL=buf(L),bF=buf(fog);
 const W1=prog(`attribute vec3 p;attribute vec4 q;uniform float uC,uT,uA,uF,uP,uX;uniform vec2 uO;varying vec2 v;varying float vd;const float D=18.;
@@ -522,7 +527,23 @@ void main(){float a=1.;vec2 c=gl_PointCoord-.5;if(uL<.5)a=max(0.,exp(-dot(c,c)*3
 {vec3 b=mix(mix(vec3(.7,.92,1.),vec3(.22,.52,1.),smoothstep(3.,8.,vd)),vec3(.42,.34,.98),smoothstep(8.,14.,vd));b=mix(uTi,b,uD);
 vec3 k=mix(mix(b,vec3(1.),clamp(v.x*.45,0.,.7)*(1.-.6*uD*smoothstep(3.,9.,vd))),vec3(1.,.95,.84),v.y);gl_FragColor=vec4(k*a*(1.+.45*uD*(1.-smoothstep(3.,8.,vd))),0.);}}`);
 
-let W,H,dp=Math.min(devicePixelRatio||1,3),sc=scrollY,mx=0,my=0,ox=0,oy=0,slow=0,last=0,cut=0;
+/* 網の糸:1画素の線ではなく、太さとなめらかな縁を持つ帯で描く(1本の線分=1枚の細い四角。同じ四角を線分の数だけ並べる) */
+const IA=gl.getExtension('ANGLE_instanced_arrays'),W2=IA&&prog(`attribute vec3 p,p2;attribute vec4 q,q2;attribute vec2 k;uniform float uC,uT,uA,uF,uW,uH;uniform vec2 uO;varying vec2 v,ed;varying float vd;const float D=18.;
+vec3 at(vec3 p,vec4 q){float b=mod(q.x-uC,D);return vec3((p.xy-uO)*vec2(uF/uA,uF),b+p.z-q.x);}
+void main(){vec3 A=at(p,q),B=at(p2,q2),P=mix(A,B,k.x);vec4 Q=mix(q,q2,k.x);if(min(A.z,B.z)<.6){gl_Position=vec4(9.,9.,9.,1.);return;}
+float b=mod(q.x-uC,D),d=P.z,x=fract(uT*.05+Q.z)*1.8-.4-Q.y,pu=Q.y>2.?0.:exp(-x*x*260.),f=smoothstep(1.1,4.4,d)*(1.-smoothstep(D*.42,D*.97,b));
+vec2 a=A.xy/A.z,c=B.xy/B.z,t=(c-a)*vec2(uA,1.);float l=length(t);t=l>1e-6?t/l:vec2(1.,0.);
+float w=uW*clamp(2.6/d,.42,1.15)*(1.+pu*.8),h=w+1.2;vec2 o=vec2(-t.y/uA,t.x)*k.y*h*2./uH,e=vec2(t.x/uA,t.y)*(k.x*2.-1.)*.5*2./uH;
+ed=vec2(k.y*h,w);vd=d;v=vec2(f*(.42+pu*1.9)*(Q.w*2.6+.2),0.);gl_Position=vec4((mix(a,c,k.x)+o+e)*d,0.,d);}`,`precision highp float;varying vec2 v;varying float vd;varying vec2 ed;uniform float uM,uI,uD;uniform vec3 uTi;
+void main(){float a=clamp((ed.y-abs(ed.x))/1.2+.5,0.,1.)*v.x*uI;
+{vec3 b=mix(mix(vec3(.7,.92,1.),vec3(.22,.52,1.),smoothstep(3.,8.,vd)),vec3(.42,.34,.98),smoothstep(8.,14.,vd));b=mix(uTi,b,uD);
+vec3 k=mix(mix(b,vec3(1.),clamp(v.x*.45,0.,.7)*(1.-.6*uD*smoothstep(3.,9.,vd))),vec3(1.,.95,.84),v.y);gl_FragColor=vec4(k*a*(1.+.45*uD*(1.-smoothstep(3.,8.,vd))),0.);}}`),bK=buf([0,-1,1,-1,0,1,1,1]);
+const strands=(I,ti)=>{const u=W2.u,at=['p','q','p2','q2'].map(W2.a),k=W2.a('k');gl.useProgram(W2.p);for(const n of[W1.a('p'),W1.a('q')])gl.disableVertexAttribArray(n);
+  gl.bindBuffer(gl.ARRAY_BUFFER,bL);at.forEach((l,i)=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,i%2?4:3,gl.FLOAT,false,56,[0,12,28,40][i]);IA.vertexAttribDivisorANGLE(l,1)});
+  gl.bindBuffer(gl.ARRAY_BUFFER,bK);gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,2,gl.FLOAT,false,0,0);IA.vertexAttribDivisorANGLE(k,0);
+  gl.uniform1f(u.uI,I);gl.uniform3f(u.uTi,...ti);IA.drawArraysInstancedANGLE(gl.TRIANGLE_STRIP,0,4,NL/2);
+  for(const l of at){IA.vertexAttribDivisorANGLE(l,0);gl.disableVertexAttribArray(l)}gl.disableVertexAttribArray(k);gl.useProgram(W1.p);for(const n of[W1.a('p'),W1.a('q')])gl.enableVertexAttribArray(n)};
+let W,H,dp=DPR(),sc=scrollY,mx=0,my=0,ox=0,oy=0,slow=0,last=0,cut=0;
 const maxP=gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1];
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
 const worlds=$$('[data-w]').map(el=>({el,m:+el.dataset.w}));
@@ -533,6 +554,7 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const draw=now=>{
   const t=still?40:now/1000+20;W=cv.clientWidth;H=cv.clientHeight;const w=Math.round(W*dp),h=Math.round(H*dp);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   sc+=(scrollY-sc)*(still?1:.1);ox+=(mx-ox)*.04;oy+=(my-oy)*.04;gl.viewport(0,0,w,h);
+  if(W2){const u=W2.u;gl.useProgram(W2.p);gl.uniform1f(u.uC,sc*.004+(still?0:t*.05));gl.uniform1f(u.uT,t%600);gl.uniform1f(u.uA,W/H);gl.uniform1f(u.uF,W<H?1.25:1.7);gl.uniform2f(u.uO,ox*1.2+Math.sin(t*.03)*.4,-oy*.8+Math.cos(t*.024)*.25);gl.uniform1f(u.uD,0);gl.uniform1f(u.uH,h);gl.uniform1f(u.uW,dp*.42)}
   const U=W1.u;gl.useProgram(W1.p);gl.uniform1f(U.uC,sc*.004+(still?0:t*.05));gl.uniform1f(U.uT,t%600);gl.uniform1f(U.uA,W/H);gl.uniform1f(U.uF,W<H?1.25:1.7);gl.uniform2f(U.uO,ox*1.2+Math.sin(t*.03)*.4,-oy*.8+Math.cos(t*.024)*.25);
   for(const{el,m}of worlds){const r=el.getBoundingClientRect(),y0=Math.max(0,r.top),y1=Math.min(H,r.bottom);if(y1<=y0)continue;
     gl.scissor(0,Math.round((H-y1)*dp),w,Math.ceil((y1-y0)*dp)+1);
@@ -541,7 +563,7 @@ const draw=now=>{
     const k=m===3?clamp(r.top/H*1.4-.1):1;if(k<=0)continue;gl.uniform1f(U.uM,0);
     gl.uniform1f(U.uD,0);if(m<1){useWeb(bF);gl.uniform1f(U.uX,maxP);gl.uniform1f(U.uP,h*.028);gl.uniform1f(U.uL,0);gl.uniform1f(U.uI,.8);gl.uniform3f(U.uTi,.10,.19,.84);gl.drawArrays(gl.POINTS,0,NF)}
     gl.uniform3f(U.uTi,...[[.32,.58,1],[.28,.5,1],[.22,.6,1],[.25,.45,1]][m]);gl.uniform1f(U.uD,0);
-    useWeb(bL);gl.uniform1f(U.uL,1);gl.uniform1f(U.uP,1);gl.uniform1f(U.uI,[1.3,.9,1.1,.7*k][m]);gl.drawArrays(gl.LINES,0,NL);
+    if(W2)strands([1.3,.9,1.1,.7*k][m],[[.32,.58,1],[.28,.5,1],[.22,.6,1],[.25,.45,1]][m]);else{useWeb(bL);gl.uniform1f(U.uL,1);gl.uniform1f(U.uP,1);gl.uniform1f(U.uI,[1.3,.9,1.1,.7*k][m]);gl.drawArrays(gl.LINES,0,NL)}
     useWeb(bP);gl.uniform1f(U.uL,0);gl.uniform1f(U.uX,34*dp);gl.uniform1f(U.uP,h*.0165);gl.uniform1f(U.uI,[1.9,1.2,1.5,.9*k][m]);gl.drawArrays(gl.POINTS,0,NP)}
   /* 描画が重い端末でだけ、解像度を少し下げる */
   if(!still){const d=now-last;last=now;if(d<200)slow=slow*.95+d*.05;if(slow>80&&!cut&&now>8000){cut=1;dp=Math.max(1.5,dp*.8)}requestAnimationFrame(draw)}
