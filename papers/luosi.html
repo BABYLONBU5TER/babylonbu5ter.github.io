@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>洛思 ― 問いを開き続ける思考エンジン｜BABYLONBU5TER</title>
+<meta name="description" content="1つの問いを洛書の9つの数に置いた視点へ順に通し、中央で問いを組み替え、答えではなく次の問いを返す思考エンジンの試作。その仕組みと、動かして分かったことを記す試論。">
+<link rel="canonical" href="https://babylonbu5ter.github.io/papers/luosi.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BABYLONBU5TER">
+<meta property="og:title" content="洛思 ― 問いを開き続ける思考エンジン">
+<meta property="og:description" content="1つの問いを洛書の9つの数に置いた視点へ順に通し、中央で問いを組み替え、答えではなく次の問いを返す思考エンジンの試作。その仕組みと、動かして分かったことを記す試論。">
+<meta property="og:url" content="https://babylonbu5ter.github.io/papers/luosi.html">
+<meta property="og:image" content="https://babylonbu5ter.github.io/ogp.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@BABYLONBU5TER">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<style>
+/* 論考のページ。「向きが像を結ぶとき」の公開ページと同じ組み方(明朝、1段、明暗は端末の設定に従う) */
+:root{--bg:#fff;--fg:#1c1c1c;--mute:#666;--line:#ddd;--axis:#8a8a8a;--accent:#1f6fd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#e8e8e8;--mute:#999;--line:#333;--axis:#7d7d7d;--accent:#5aa9ff}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:2;font-size:16px;line-break:strict}
+main{max-width:42rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+a{color:inherit;text-underline-offset:.2em}
+.back{font:13px/1.6 "Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;letter-spacing:.08em;margin:0 0 2.5rem}
+.back a{display:inline-block;padding:.6rem 0;color:var(--mute);text-decoration:none}.back a:hover{color:var(--fg)}
+h1{font-size:1.8rem;line-height:1.5;margin:0 0 .25rem}
+.sub{font-size:1.1rem;font-weight:bold;margin:0 0 2rem}
+h2{font-size:1.2rem;margin:2.75rem 0 .75rem;padding-bottom:.25rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.02rem;margin:2rem 0 .5rem}
+p{margin:.9rem 0}
+ul,ol{padding-left:1.5rem}li{margin:.3rem 0}li>p{margin:0}
+code{font:.86em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+span.math.display{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:1.1rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:0!important;padding:.2rem 0}
+.tw{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.7}
+th,td{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.5rem .7rem .5rem 0;text-align:left;vertical-align:top}
+th{font-weight:bold;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);white-space:nowrap}
+figure{margin:1.75rem 0;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:4px}
+figcaption{font-size:.85rem;color:var(--mute);margin-top:.4rem;line-height:1.6;text-align:left}
+.dia .sc{overflow-x:auto}
+.dia svg{display:block;width:100%;min-width:620px;height:auto;font:11.5px "Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+.dia text{fill:var(--fg)}.dia .tx text,.dia .ed text{text-anchor:middle}.dia .ti{font-size:15px;font-weight:600}.dia .nm{font-size:13px;font-weight:600}.dia .ed text{fill:var(--mute)}
+.dia .ln path{fill:none;stroke:var(--axis);stroke-width:1.25}.dia marker path{fill:var(--axis)}
+.dia .bx rect{fill:none;stroke:var(--axis);stroke-width:1.25}.dia .bx rect.main{fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:2}
+.date{color:var(--mute);font-size:.9rem;margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem}
+.dia .dash path{stroke-dasharray:4 4;stroke-width:1}
+.lo table{width:auto;margin:0 auto}.lo th,.lo td{padding:.5rem 1.1rem;text-align:center}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none'},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#papers">BABYLONBU5TER</a></p>
+<h1>洛思</h1>
+<p class="sub">問いを開き続ける思考エンジン</p>
+<h2>要旨</h2>
+<p>「洛思(ルオスー、Luosi)」は、1つの問いを9つの視点に順に通し、答えではなく次の問いを返す思考エンジンの試作である。9つの視点は洛書の9つの数に置かれ、数の順に巡る。前半の4つが問いを広げ、中央の5が前提を崩して問いを組み替える。後半の4つは、組み替えられた問いのもとで、対になる前半の視点と向き合う。</p>
+<p>この順は、後漢の鄭玄が『易緯乾鑿度』の注に記した、太一が九宮を巡る順と一致する。</p>
+<p>動かして確かめたところ、構造は設計どおりに働いた。一方、食い違いを測る物差しは言葉の重なりを見ているだけで、意味の対立を捉えていない。何が働き、何がまだ届いていないかを分けて記す。</p>
+<h2>1 答えではなく、問いを進める</h2>
+<p>検索は答えの候補を返し、対話型のAIは答えの形をした文章を返す。多くの場合、問いは入力されたまま動かない。しかし考えが深まるときには、答えより先に問いの形が変わることがある。洛思は、その動きを手順に置き換えたものである。</p>
+<p>出発点は、noteのエッセイ<a href="https://note.com/babylonbu5ter187/n/n6b2f22ff367d">「To be “ONE”」</a>(2026年5月5日)にある。スクロールの途中で、ふと指が止まる。「これ、本当に自分の考えだろうか？」という小さな違和感からエッセイは始まり、意識を「この差異を処理し続ける運動」と書いた。河図には閉じた調和を、洛書には鼓動を重ね、末尾に1つのコードを付録として置いた。それが洛思の初版である。</p>
+<p>設計図が先にあったわけではない。エッセイを書くうちにコードの形になり、配置は東の「創発」から始まった。向かい合う役割の対は、置いていくうちに現れた。本稿は、2026年12月に改訂した版をもとに、その仕組みと、動かして分かったことを記す。</p>
+<h2>2 洛書という器</h2>
+<p>洛書は、1から9までの数を3×3に置いた図である。古い図にならい、南を上に描く。</p>
+<div class="tw lo"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>東寄り</th>
+<th>中</th>
+<th>西寄り</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>南</strong></td>
+<td>4</td>
+<td>9</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><strong>中</strong></td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td><strong>北</strong></td>
+<td>8</td>
+<td>1</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>性質は2つある。縦・横・斜めのどの3つを足しても15になる。中央の5をはさんで向かい合う2つは、足すと必ず10になる。</p>
+<p>1から9を1つずつ使い、縦・横・斜めの和をそろえる並べ方は8通りしかない。8通りはすべて洛書を回したもの、または裏返したもので、中央は必ず5になる(36万2,880通りを総当たりして確かめた)。器の形に、選ぶ余地はない。選べるのは、どの数にどの役割を置くかだけである。</p>
+<p>この並び自体は、漢代の『大戴礼記』に見える。ただし「九宮」などの名で伝わり、洛書とは呼ばれていない。黒白の点で描いた図が文献に現れるのは北宋で、9つの数の図を洛書と呼ぶ今の形は、1186年の『易学啓蒙』で定まった。ここで器に用いるのは、太古から伝わる神秘としてではなく、長い時間をかけて形を得た数の図としての洛書である。</p>
+<p>朱熹らは同書で、河図を「常」と数の「体」に、洛書を「変」と数の「用」に当てた。エッセイの「河図の静止と洛書の鼓動」は、この読みと重なる。洛書の数は完全に釣り合っている。動くのは数ではなく、数をたどる巡りの側である。</p>
+<h2>3 9つの視点と4つの対</h2>
+<p>9つの数に、それぞれ1つの役割を置く。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>数</th>
+<th>方角</th>
+<th>役割</th>
+<th>はたらき</th>
+<th>向かい合う視点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>北</td>
+<td>制約</td>
+<td>現実の条件と限界を定める</td>
+<td>9 倫理</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>西南</td>
+<td>対話</td>
+<td>他者と共有できる形に変える</td>
+<td>8 更新</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>東</td>
+<td>創発</td>
+<td>新しい可能性を生み出す</td>
+<td>7 観察</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>東南</td>
+<td>進化</td>
+<td>変化の速さと影響の範囲を見積もる</td>
+<td>6 制度</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>中</td>
+<td>再帰</td>
+<td>前提を崩し、問いを組み替える</td>
+<td>なし</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>西北</td>
+<td>制度</td>
+<td>仕組みとして根づくかを見る</td>
+<td>4 進化</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>西</td>
+<td>観察</td>
+<td>判断を保留し、構造を見る</td>
+<td>3 創発</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>東北</td>
+<td>更新</td>
+<td>改めるきっかけと条件を決める</td>
+<td>2 対話</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>南</td>
+<td>倫理</td>
+<td>価値と規範の側から照らす</td>
+<td>1 制約</td>
+</tr>
+</tbody>
+</table></div>
+<p>対になる2つは、どちらかが正しいという関係にない。制約は「できること」を語り、倫理は「すべきこと」を語る。創発は生み出し、観察は判断を保留して見きわめる。食い違いは解消せず、そのまま次へ渡す。</p>
+<p>中央の「再帰」だけは対を持たない。前の4つを受け止め、問いを組み替える。</p>
+<h2>4 流れ 中央で問いが動く</h2>
+<p>視点は洛書の数の順に、1から9へ巡る。前半の4つは、入力された問いに答える。中央の5は、4つの視点が共有している前提を崩し、新しい問いを1文で書く。後半の4つは、組み替えられた問いに答えながら、対になる前半の視点を受け取り、どこが食い違うかを示す。</p>
+<figure class="dia"><div class="sc"><svg viewBox="0 0 760 470" role="img" aria-label="洛思の流れ。1制約、2対話、3創発、4進化と巡り、中央の5再帰で問いを組み替え、6制度、7観察、8更新、9倫理と巡る。和が10になる対は、中央の前と後に分かれる"><defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><text class="ti" x="24" y="34">対になる視点は、中央の前と後に分かれる</text><g class="ed"><text x="128" y="72">前半:元の問いに答える</text><text x="632" y="72">後半:組み替えた問いに答える</text><text x="380" y="106">できることと、すべきこと</text><text x="380" y="182">分かち合う形と、改める条件</text><text x="380" y="258">生み出すことと、見きわめること</text><text x="380" y="334">変わる速さと、根づく仕組み</text></g><g class="ln dash"><path d="M240 118H520"/><path d="M240 194H520"/><path d="M240 270H520"/><path d="M240 346H520"/></g><g class="ln"><path d="M128 138V162" marker-end="url(#arw)"/><path d="M128 214V238" marker-end="url(#arw)"/><path d="M128 290V314" marker-end="url(#arw)"/><path d="M128 366V424H252" marker-end="url(#arw)"/><path d="M508 424H632V366" marker-end="url(#arw)"/><path d="M632 162V138" marker-end="url(#arw)"/><path d="M632 238V214" marker-end="url(#arw)"/><path d="M632 314V290" marker-end="url(#arw)"/></g><g class="bx"><rect x="24" y="86" width="208" height="52" rx="8"/><rect x="24" y="162" width="208" height="52" rx="8"/><rect x="24" y="238" width="208" height="52" rx="8"/><rect x="24" y="314" width="208" height="52" rx="8"/><rect x="528" y="86" width="208" height="52" rx="8"/><rect x="528" y="162" width="208" height="52" rx="8"/><rect x="528" y="238" width="208" height="52" rx="8"/><rect x="528" y="314" width="208" height="52" rx="8"/><rect class="main" x="252" y="390" width="256" height="68" rx="8"/></g><g class="tx"><text class="nm" x="128" y="117">1 制約(北)</text><text class="nm" x="128" y="193">2 対話(西南)</text><text class="nm" x="128" y="269">3 創発(東)</text><text class="nm" x="128" y="345">4 進化(東南)</text><text class="nm" x="632" y="117">9 倫理(南)</text><text class="nm" x="632" y="193">8 更新(東北)</text><text class="nm" x="632" y="269">7 観察(西)</text><text class="nm" x="632" y="345">6 制度(西北)</text><text class="nm" x="380" y="418">5 再帰(中)</text><text x="380" y="439">前提を崩し、問いを組み替える</text></g></svg></div><figcaption>洛思の流れ。実線は巡る順、点線は和が10になる対</figcaption></figure>
+<p>数の順には、構造上の意味がある。数 \(k\) の対は \(10-k\) なので、数の順に巡れば、4つの対はすべて中央の前と後に分かれる。前半の視点は元の問いに、その対は組み替えられた問いに答える。対が向き合うのは、問いが動いた後になる。</p>
+<p>9つを1回ずつ巡る順は36万2,880通りある。そのうち、中央が真ん中に来て、4つの対がすべて前後に分かれる順は9,216通り(約2.5%)である。初版の順では中央が4番目に来て、前後に分かれる対は1つだけだった。</p>
+<h3>太一の巡り</h3>
+<p>この順には先例がある。『易緯乾鑿度』には、北極の神である太一が、その数を取って九宮を巡ると書かれている。後漢の鄭玄は<a href="https://zh.wikisource.org/wiki/後漢書/卷59">注</a>に、その順路を記した。北の坎から、西南の坤、東の震、東南の巽へと4つを巡り、半ばで中央の宮に戻って休む。そこから西北の乾、西の兌、東北の艮、南の離へ進み、1周を終える。数に直せば1から9の順になり、洛思の流れと完全に一致する。</p>
+<p>改訂のときに、この注を参照したわけではない。数の順を選んだ結果として重なった。神が休む場所が、洛思では問いを組み替える場所にあたる。</p>
+<p>初版の順にも型があった。はじめの5つは北・東・南・中・西で、五行に直すと水・木・火・土・金となり、河図の相生の順にあたる。改訂は、河図の巡りを洛書の巡りへ移したことになる。</p>
+<h3>周回</h3>
+<p>組み替えた問いを入力に戻せば、次の周を回せる。問いの動きが小さくなり、同じ形の反復になったときは、そこで止まる。</p>
+<h2>5 差異を測る</h2>
+<p>洛思は、3つの量を同じ物差しで測る。文章を文字2つ組の集合 \(B(x)\) に分け、重なりの少なさを差異とする。</p>
+<p><span class="math display">\[d(x,y) = 1 - \frac{|B(x) \cap B(y)|}{|B(x) \cup B(y)|}\tag{1}\]</span></p>
+<p>差異は0から1の値を取り、0なら同じ、1なら重なりがない。対の食い違いは、前半の視点とその対の差異で表す。問いの動きは、元の問いと組み替えた問いの差異で表す。</p>
+<p>視点の強さは、ペルソナが方角ごとに持つ重み \(b\) と、ほかの8つの視点に無い部分の割合 \(n\) から決まる。</p>
+<p><span class="math display">\[w_{i} = b_{i}\text{ }(1 + n_{i}),\qquad n_{i} = \frac{|B(x_{i}) \setminus B(x_{-i})|}{|B(x_{i})|}\tag{2}\]</span></p>
+<p>分子の2つ目の集合は、視点 \(i\) を除く8つの文章を合わせたものから取る。ほかと同じことを繰り返す視点は弱く、ほかに無いことを言う視点は強い。写しでない部分に重みを置く、という考えを式にしたものである。</p>
+<h2>6 複数の立場</h2>
+<p>同じ問いを、性格の違う複数のペルソナに通すこともできる。ペルソナは、方角の重み、語り口、探索と懐疑の度合いで決まる。使用例には、観察と制約に重みを置く Analyst、創発に置く Explorer、倫理に置く Ethicist の3人がいる。</p>
+<p>3人はそれぞれ9つの視点を巡り、互いの中心見解に反論する。最後の指示は「立場の食い違いを消さずに引き受ける、次の深い問いを1つ生成せよ」である。多数決は取らず、合意も求めない。</p>
+<p>検索は、素材を集める補助にとどまる。結果が無いときは、出典があるかのように書かないよう指示に含める。</p>
+<h2>7 動かして確かめたこと</h2>
+<p>公開しているコードをそのまま使い、1周の実例と構造の検査を行った(2026年12月26日)。実例は仕組みを示すためのもので、性能の評価ではない。</p>
+<h3>実例</h3>
+<p>問いには、エッセイの冒頭の違和感を置いた。「この考えは、本当に自分の考えだろうか？」。立場は Analyst、検索は使わず、9つの応答は言語モデル(Claude)が書いた。要点を抜き出す。</p>
+<ul>
+<li><p><strong>制約(1)</strong>:「本当に自分の」と言い切る証拠は、集めきれない。</p></li>
+<li><p><strong>再帰(5)</strong>:4つの視点は、考えにはどこかに持ち主がいるという前提を分け合っている。問うべきは由来ではなく、その後の扱いである。</p></li>
+<li><p><strong>組み替えた問い</strong>:借りた考えは、どの時点で自分が引き受けた考えに変わるのか？</p></li>
+<li><p><strong>倫理(9)</strong>:証拠がそろわなくても、言葉を放った時点で責任は始まる。出どころの不確かさは、免責の理由にならない。</p></li>
+</ul>
+<p>由来を問う文が、引き受け方を問う文に変わった。制約が「言い切れない」とした不確かさを、倫理は責任の始まりとして受け取っている。対の食い違いが、組み替えた問いの上で現れた例である。</p>
+<h3>検査の結果</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>確かめたこと</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>縦・横・斜めの和と、対の和</td>
+<td>15と10で、崩れなし</td>
+</tr>
+<tr class="even">
+<td>後半の4つが、組み替えた問い・元の問い・対の視点を受け取るか</td>
+<td>4つとも受け取った</td>
+</tr>
+<tr class="odd">
+<td>問いの動き</td>
+<td>0.865</td>
+</tr>
+<tr class="even">
+<td>対の食い違い(4組)</td>
+<td>0.884〜0.955、平均0.912</td>
+</tr>
+<tr class="odd">
+<td>対でない2つの差異(中央を除く24組)</td>
+<td>0.854〜0.986、平均0.928</td>
+</tr>
+<tr class="even">
+<td>最も強い視点</td>
+<td>観察。重みを外すと制度</td>
+</tr>
+</tbody>
+</table></div>
+<h3>物差しの弱さ</h3>
+<p>構造は設計どおりに働いた。物差しは、まだ目的に届いていない。</p>
+<ul>
+<li><p><strong>対立を捉えていない。</strong>「AIは意識を持つ。」と「AIは意識を持たない。」の差異は0.5、「AIは意識を持つ。」と「機械にも心がある。」の差異は1.0になる。反対の主張が、近い主張より近く出る。実例でも、対の食い違いの平均は、対でない組の平均を下回った。測っているのは言葉の違いであり、意味の対立ではない。</p></li>
+<li><p><strong>強さは、ほぼ設定で決まる。</strong>実例で独自さの差が生む開きは、最大でも1.12倍だった。1.4倍や1.5倍の重みを置いた視点と、置かない視点の順は入れ替わらない。</p></li>
+<li><p><strong>止まる条件が働きにくい。</strong>問いの動きが0.15を下回ると止まる設定だが、言い換えただけでも差異は大きく出る。</p></li>
+</ul>
+<h2>8 既存の手法との関係</h2>
+<p>言語モデルに途中の推論を書かせる方法は、<a href="https://arxiv.org/abs/2201.11903">思考の連鎖</a>として知られる。問いを言い換えてから答える<a href="https://arxiv.org/abs/2311.04205">Rephrase and Respond</a>や、上位の概念に立ち返ってから答える<a href="https://arxiv.org/abs/2310.06117">Step-Back</a>もある。これらは、よりよい答えを得るために問いを整える。洛思は、問いが動くことそのものを目的に置く。</p>
+<p>1つのモデルに複数の人格を持たせる方法は<a href="https://arxiv.org/abs/2307.05300">Wangら(2023)</a>が、複数のモデルに議論させる方法は<a href="https://arxiv.org/abs/2305.14325">Duら(2023)</a>が示した。一方で、強い指示を与えた単独のモデルは議論とほぼ同じ成績を出すという<a href="https://arxiv.org/abs/2402.18272">報告</a>や、議論は自己整合性などの方法を安定して上回るわけではないという<a href="https://arxiv.org/abs/2311.17371">報告</a>もある。洛思も、議論させれば賢くなるとは主張しない。</p>
+<p>これらと比べた洛思の特徴は3つある。</p>
+<ol type="1">
+<li><p>役割の順と対を、形を変えられない数の器に預ける。</p></li>
+<li><p>対立を、問いが動いた後に置く。</p></li>
+<li><p>合意ではなく、次の問いで終わる。</p></li>
+</ol>
+<h2>9 限界と次の段階</h2>
+<p>確かめていないことが3つある。実例は1回だけで、応答の書き手も1つである。検索の実際の通信は試していない。役割の割り当ては直観によるもので、入れ替えたときに何が変わるかは分かっていない。</p>
+<p>次に行うことは3つある。</p>
+<ol type="1">
+<li><p><strong>物差しを替える。</strong>文章を意味の近さで比べる埋め込みや、含意と矛盾を判定するモデルに替える。差異の関数は、差し替えられるように作ってある。</p></li>
+<li><p><strong>重みと独自さの尺度をそろえる。</strong>最も強い視点が、設定ではなく中身で決まるようにする。</p></li>
+<li><p><strong>順の効果を調べる。</strong>同じ問いを、数の順、初版の順、無作為な順で回す。どれが問いを遠くへ運んだかを、順を知らない読み手に比べてもらう。差が出なければ、洛書の巡りは飾りにすぎなかったことになる。</p></li>
+</ol>
+<h2>10 結び</h2>
+<p><a href="digimeme.html">「デジミーム仮説」</a>では、模倣が強まるほど集団の型は固まり、個人が自分で確かめることの効き目が失われていく条件を調べた。洛思は、その確かめる行為を手順の側から支える試みとして読める。写しでない部分に重みを置き、同じ形の反復になれば止まる。</p>
+<p><a href="https://claude.ai/artifact/RYqys2kssU6cj3noU25zZP">「向きが像を結ぶとき」</a>の言葉を借りれば、洛思が与えるのは像ではなく、向きである。どちらも試論同士の対応であって、効果の証明ではない。</p>
+<p>河図は閉じた調和、洛書は巡り続ける均衡である。エッセイは、答えを閉じず、問いを開き続ける思考法を「河図洛書」の名で呼んだ。洛思が返すのは答えではない。最初の問いから少し離れた場所に立つ、次の問いである。</p>
+<h2>付記</h2>
+<p><strong>コード</strong>:洛思は、標準ライブラリだけで動くPythonのプログラムである。全文を<a href="https://note.com/babylonbu5ter187/n/n6b2f22ff367d">noteの記事</a>の末尾で公開している。</p>
+<p><strong>AIの利用</strong>:コードの点検と改訂、検査の実行、実例の応答、文献の照合、文章の下書きにAIを用いた。着想と、9つの役割の配置は著者による。</p>
+<h2>参考文献</h2>
+<p>言語モデルの論文は、要旨で確かめた範囲で引いた。</p>
+<ul>
+<li><p>『大戴礼記』明堂篇(漢代)</p></li>
+<li><p>『易緯乾鑿度』と鄭玄の注(後漢)。<a href="https://zh.wikisource.org/wiki/後漢書/卷59">『後漢書』巻59 張衡伝</a>の李賢注が引く本文による</p></li>
+<li><p>劉牧『易数鉤隠図』(北宋)</p></li>
+<li><p>朱熹・蔡元定『易学啓蒙』(1186年)</p></li>
+<li><p>あいひん(2026)<a href="https://note.com/babylonbu5ter187/n/n6b2f22ff367d">To be “ONE”「万物との接続(共創)」(相似の連鎖-フラクタル)</a>. note, 2026年5月5日</p></li>
+<li><p>Deng, Y. et al. (2023) <a href="https://arxiv.org/abs/2311.04205">Rephrase and Respond: Let Large Language Models Ask Better Questions for Themselves</a>. arXiv:2311.04205</p></li>
+<li><p>Du, Y. et al. (2023) <a href="https://arxiv.org/abs/2305.14325">Improving Factuality and Reasoning in Language Models through Multiagent Debate</a>. arXiv:2305.14325</p></li>
+<li><p>Smit, A. et al. (2023) <a href="https://arxiv.org/abs/2311.17371">Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs</a>. arXiv:2311.17371</p></li>
+<li><p>Wang, Q. et al. (2024) <a href="https://arxiv.org/abs/2402.18272">Rethinking the Bounds of LLM Reasoning: Are Multi-Agent Discussions the Key?</a> arXiv:2402.18272</p></li>
+<li><p>Wang, Z. et al. (2023) <a href="https://arxiv.org/abs/2307.05300">Unleashing the Emergent Cognitive Synergy in Large Language Models</a>. arXiv:2307.05300</p></li>
+<li><p>Wei, J. et al. (2022) <a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>. arXiv:2201.11903</p></li>
+<li><p>Zheng, H. S. et al. (2023) <a href="https://arxiv.org/abs/2310.06117">Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models</a>. arXiv:2310.06117</p></li>
+</ul>
+
+<p class="date">作成日：2026年12月26日</p>
+</main>
+</body>
+</html>
